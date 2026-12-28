@@ -1,0 +1,22 @@
+# build-uitvoer
+dist/
+.astro/
+
+# pakketten (installeer je met: npm install)
+node_modules/
+
+# geheimen: NOOIT naar GitHub
+.env
+.env.*
+!.env.example
+
+# logs
+npm-debug.log*
+
+# systeembestanden
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/*
+!.vscode/extensions.json

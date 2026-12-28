@@ -1,0 +1,11 @@
+// ==========================================================
+// OBJECTS — layout zonder uiterlijk
+// ==========================================================
+@use '../settings' as *;
+
+.o-container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $gutter;
+}

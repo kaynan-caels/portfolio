@@ -1,0 +1,11 @@
+// ==========================================================
+// SETTINGS — breakpoints (mobile first)
+// ==========================================================
+$breakpoints: (
+  'md': 48rem,   // 768px  tablet
+  'lg': 64rem,   // 1024px desktop
+  'xl': 90rem,   // 1440px groot scherm
+);
+
+$container-max: 90rem;    // 1440px
+$gutter: clamp(1.5rem, 5vw, 4rem); // 24 → 64

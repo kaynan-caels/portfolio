@@ -1,0 +1,14 @@
+// ==========================================================
+// SETTINGS — beweging
+// ==========================================================
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+$duration-fast: 0.3s;     // hovers (inktlijn, tags)
+$duration-base: 0.45s;    // rook op knoppen
+$duration-slow: 0.6s;     // pagina-overgang (wipe)
+
+// pagina-overgang 14.2
+$wipe-band-width: 160px;
+$wipe-gap: 18px;
+$wipe-line-width: 40px;

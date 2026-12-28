@@ -1,0 +1,78 @@
+// ==========================================================
+// ELEMENTS — kale HTML-elementen (geen classes)
+// ==========================================================
+@use '../settings' as *;
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: $color-bg-primary;
+  color: $color-text;
+  font-family: $font-body;
+  font-size: $fs-body;
+  line-height: $lh-body;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: $font-display;
+  font-weight: 900;
+  line-height: 1;
+  font-optical-sizing: none;                          // niet automatisch kiezen
+  font-variation-settings: 'opsz' $font-display-opsz; // zelfde als Figma (11)
+}
+h1 { font-size: $fs-h1; }
+h2 { font-size: $fs-h2; }
+
+h3, h5 {
+  font-family: $font-punch;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+h3 { font-size: $fs-h3; }
+h5 { font-size: $fs-h5; }
+
+h4 {
+  font-family: $font-display;
+  font-weight: 900;
+  font-style: italic;
+  font-size: $fs-h4;
+  line-height: 1.1;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' $font-display-opsz;
+}
+
+a {
+  color: inherit;
+}
+
+// Duidelijke focus voor toetsenbord-gebruikers (toegankelijkheid)
+:focus-visible {
+  outline: 3px solid $color-accent;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: $color-secondary;
+  color: $color-bg-primary;
+}
+
+// Wie geen beweging wil, krijgt geen animaties
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

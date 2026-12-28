@@ -1,0 +1,5 @@
+// Eén ingang voor alle settings: @use '../settings' as *;
+@forward 'colors';
+@forward 'typography';
+@forward 'motion';
+@forward 'breakpoints';

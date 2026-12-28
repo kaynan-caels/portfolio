@@ -1,0 +1,27 @@
+// ==========================================================
+// SETTINGS — typografie (zelfde namen als in Figma: Kaynan/H1 …)
+// ==========================================================
+$font-display: 'Bodoni Moda', serif;           // H1, H2, H4
+$font-punch: 'Anton', sans-serif;              // H3, H5
+$font-label: 'Archivo Narrow', sans-serif;     // labels, knoppen
+$font-body: 'Archivo', sans-serif;             // lopende tekst
+$font-accent: 'Permanent Marker', cursive;     // "be iconic"
+
+// Bodoni Moda heeft een 'optical size'-as (opsz 6 → 96).
+// De browser kiest anders automatisch een HOGE opsz bij grote letters
+// (dunne haarlijnen). In Figma gebruiken we opsz 11: dikker en steviger.
+$font-display-opsz: 11;
+
+// fluid: klein op mobiel, groot op desktop
+$fs-h1: clamp(4rem, 12vw, 10rem);       // 64 → 160
+$fs-h2: clamp(3rem, 7vw, 6rem);         // 48 → 96
+$fs-h3: clamp(2.25rem, 4.5vw, 4rem);    // 36 → 64
+$fs-h4: clamp(1.75rem, 3vw, 2.5rem);    // 28 → 40
+$fs-h5: clamp(1.375rem, 2vw, 1.75rem);  // 22 → 28
+$fs-intro: clamp(1.125rem, 1.6vw, 1.375rem);
+$fs-body: 1.125rem;                     // 18
+$fs-small: 0.9375rem;                   // 15
+$fs-label: 0.875rem;                    // 14
+
+$lh-body: 1.7;
+$ls-label: 0.18em;

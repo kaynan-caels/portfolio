@@ -1,0 +1,15 @@
+// ==========================================================
+// MAIN — ITCSS: van algemeen naar specifiek
+// 1. settings   → variabelen (maken geen CSS)
+// 2. tools      → mixins (maken geen CSS)
+// 3. generic    → reset
+// 4. elements   → kale HTML-tags
+// 5. objects    → o-  layout
+// 6. components → c-  onderdelen (BEM)
+// 7. utilities  → u-  hulp-classes
+// ==========================================================
+@use 'generic/reset';
+@use 'elements/page';
+@use 'objects/container';
+@use 'components/intro';
+@use 'utilities/visually-hidden';

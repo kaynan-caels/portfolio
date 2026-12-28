@@ -1,0 +1,43 @@
+---
+// BaseLayout: de "schil" rond elke pagina (head, fonts, styles).
+// Gebruik: <BaseLayout title="Work" description="…">…</BaseLayout>
+import '../styles/main.scss';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: 'en' | 'nl';
+}
+
+const {
+  title,
+  description = 'Kaynan Caels — web designer & developer with a love for design and photography.',
+  lang = 'en',
+} = Astro.props;
+
+const pageTitle = title ? `${title} — Kaynan Caels` : 'Kaynan Caels — Design, code & photography';
+// BASE_URL is '/portfolio' (zonder slash op het einde): die zetten we zelf
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+
+    <!-- Fonts: Bodoni Moda (lage optical size), Anton, Archivo, Archivo Narrow, Permanent Marker -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500&family=Archivo+Narrow:wght@600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,900;1,6..96,900&family=Permanent+Marker&display=swap"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

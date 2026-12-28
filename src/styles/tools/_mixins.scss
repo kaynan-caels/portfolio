@@ -1,0 +1,58 @@
+// ==========================================================
+// TOOLS — mixins (maken zelf geen CSS, alleen als je ze gebruikt)
+// ==========================================================
+@use 'sass:map';
+@use '../settings' as *;
+
+// Media query: @include mq('lg') { … }
+@mixin mq($size) {
+  @media (min-width: map.get($breakpoints, $size)) {
+    @content;
+  }
+}
+
+// Alleen voor apparaten die echt kunnen hoveren (geen hover op mobiel)
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// Label-stijl (Kaynan/Label)
+@mixin label {
+  font-family: $font-label;
+  font-weight: 600;
+  font-size: $fs-label;
+  letter-spacing: $ls-label;
+  text-transform: uppercase;
+}
+
+// Animatie 03 — de petrol inktlijn onder een link
+@mixin ink-line {
+  position: relative;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.25em;
+    width: 100%;
+    height: 3px;
+    background: $color-accent;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform $duration-fast $ease-out;
+  }
+
+  @include hover {
+    &::after { transform: scaleX(1); }
+  }
+
+  &:focus-visible::after,
+  &[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+}
