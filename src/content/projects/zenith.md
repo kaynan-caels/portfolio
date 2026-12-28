@@ -7,6 +7,8 @@ summary: A complete website for a strategic consulting firm, built in Astro from
 order: 7
 tags: ['web-design', 'development']
 live: https://zenith-kaynan.netlify.app/
+cover: ../../assets/images/projects/zenith.jpg
+coverAlt: Homepage of the Zenith website, with the hero 'Driving Success Through Strategic Guidance.'
 ---
 
 ## The brief
