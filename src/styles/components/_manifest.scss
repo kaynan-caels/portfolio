@@ -13,10 +13,10 @@
 .c-manifest__sticky {
   @include mq('lg') {
     position: sticky;
-    top: 0;
+    top: $nav-height-lg; // net onder de sticky nav
     display: flex;
     align-items: center;
-    height: 100vh;
+    height: calc(100vh - #{$nav-height-lg});
   }
 }
 
@@ -48,6 +48,10 @@
 
 .c-manifest__text {
   max-width: 40rem;
+
+  @include mq('lg') {
+    max-width: min(40rem, 50%); // laat ruimte vrij voor de 01
+  }
 }
 
 .c-manifest__accent {
@@ -57,11 +61,6 @@
   transform: rotate(-7deg);
   justify-self: start;
 
-  @include mq('lg') {
-    position: absolute;
-    top: 27.5rem;
-    left: 56%;
-  }
 }
 
 // De "01" (alleen op desktop, zoals in Figma)
@@ -71,13 +70,13 @@
 
   @include mq('lg') {
     position: absolute;
-    top: 1.9rem;
-    right: 0;
+    right: $gutter;
+    bottom: 0;
     display: block;
     font-family: $font-display;
     font-style: italic;
     font-weight: 900;
-    font-size: 24.75rem;
+    font-size: clamp(16rem, 27.8vw, 25rem); // 400px op desktop
     line-height: 1;
     font-optical-sizing: none;
     font-variation-settings: 'opsz' $font-display-opsz;

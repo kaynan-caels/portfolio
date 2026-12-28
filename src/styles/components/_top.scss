@@ -31,14 +31,14 @@
 }
 
 .c-top__arrow--2 {
-  transform: translateY(150%); // wacht onder de cirkel
+  transform: translateY(3.25rem); // wacht onder de cirkel (volledig onzichtbaar)
 }
 
 @mixin top-active {
   background: $color-secondary;
   color: $color-bg-primary;
 
-  .c-top__arrow--1 { transform: translateY(-150%); } // schiet omhoog
+  .c-top__arrow--1 { transform: translateY(-3.25rem); } // schiet omhoog
   .c-top__arrow--2 { transform: translateY(0); }     // komt van onder
 }
 

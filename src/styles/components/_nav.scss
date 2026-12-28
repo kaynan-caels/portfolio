@@ -5,6 +5,10 @@
 @use '../tools' as *;
 
 .c-nav {
+  position: sticky; // blijft bovenaan staan tijdens het scrollen
+  top: 0;
+  z-index: 50;
+  min-height: $nav-height;
   display: flex;
   justify-content: space-between;
   align-items: center;
