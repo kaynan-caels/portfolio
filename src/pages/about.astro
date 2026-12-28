@@ -142,30 +142,3 @@ const info = [
   </section>
 </BaseLayout>
 
-<script>
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Tellen: 0 → 8 projecten, en 99 → 0 boring websites
-  document.querySelectorAll<HTMLElement>('.js-count [data-from]').forEach((el) => {
-    const target = Number(el.textContent);
-    const from = Number(el.dataset.from);
-    const list = el.closest('.js-count')!;
-    if (reduce) return;
-    el.textContent = String(from);
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      const start = performance.now();
-      const step = (now: number) => {
-        const t = Math.min((now - start) / 1400, 1);
-        const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = String(Math.round(from + (target - from) * eased));
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, { threshold: 0.6 });
-    observer.observe(list);
-  });
-
-</script>

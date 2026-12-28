@@ -15,8 +15,8 @@ const featured = projects
 const tickerWords = ['Design', 'Code', 'Photography', 'Illustration', 'Branding'];
 const stats = [
   { value: '∞', label: 'Styles' },
-  { value: String(projects.length), label: 'Projects' },
-  { value: '0', label: 'Boring websites' },
+  { value: String(projects.length), label: 'Projects', from: 0 },
+  { value: '0', label: 'Boring websites', from: 99 },
 ];
 ---
 
@@ -109,11 +109,11 @@ const stats = [
         I’m Kaynan: designer, developer, photographer and the funniest person in the group chat. Born in 2007, based
         in Belgium, and always working on something new.
       </p>
-      <dl class="c-stats">
+      <dl class="c-stats js-count" data-in-view>
         {stats.map((stat) => (
           <div class="c-stats__item">
             <dt class="c-stats__label">{stat.label}</dt>
-            <dd class="c-stats__value">{stat.value}</dd>
+            <dd class="c-stats__value" data-from={stat.from}>{stat.value}</dd>
           </div>
         ))}
       </dl>
