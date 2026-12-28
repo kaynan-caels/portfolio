@@ -7,35 +7,36 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { url } from '../config/site';
 import portrait from '../assets/images/kaynan-portrait.webp';
 
-const featured = (await getCollection('projects'))
+const projects = await getCollection('projects');
+const featured = projects
   .filter((project) => project.data.featured)
   .sort((a, b) => a.data.featured! - b.data.featured!);
 
 const tickerWords = ['Design', 'Code', 'Photography', 'Illustration', 'Branding'];
 const stats = [
   { value: '∞', label: 'Styles' },
-  { value: '6', label: 'Projects' },
-  { value: '0', label: 'Boring websites' },
+  { value: String(projects.length), label: 'Projects', from: 0 },
+  { value: '0', label: 'Boring websites', from: 99 },
 ];
 ---
 
 <BaseLayout>
   <!-- HERO -->
   <section class="c-hero">
-    <span class="c-hero__smoke c-hero__smoke--accent" aria-hidden="true"></span>
-    <span class="c-hero__smoke c-hero__smoke--secondary" aria-hidden="true"></span>
+    <span class="c-hero__smoke c-hero__smoke--accent" data-parallax="0.15" aria-hidden="true"></span>
+    <span class="c-hero__smoke c-hero__smoke--secondary" data-parallax="-0.1" aria-hidden="true"></span>
 
-    <h1 class="c-hero__name" translate="no">
+    <h1 class="c-hero__name" data-parallax="0.25" translate="no">
       <span class="c-hero__kay">Kay</span><span class="c-hero__nan">nan</span>
     </h1>
 
-    <div class="c-hero__portrait">
+    <div class="c-hero__portrait" data-parallax="0.08">
       <Image src={portrait} alt="Portrait of Kaynan" widths={[400, 800]} sizes="(min-width: 64rem) 400px, 100vw" loading="eager" />
       <span class="c-hero__portrait-smoke c-hero__portrait-smoke--1" aria-hidden="true"></span>
       <span class="c-hero__portrait-smoke c-hero__portrait-smoke--2" aria-hidden="true"></span>
     </div>
-    <span class="c-hero__square" aria-hidden="true"></span>
-    <p class="c-hero__accent" aria-hidden="true" translate="no">be iconic</p>
+    <span class="c-hero__square" data-parallax="-0.12" aria-hidden="true"></span>
+    <p class="c-hero__accent" data-parallax="-0.2" aria-hidden="true" translate="no">be iconic</p>
 
     <div class="c-hero__content">
       <p class="c-hero__intro">
@@ -108,11 +109,11 @@ const stats = [
         I’m Kaynan: designer, developer, photographer and the funniest person in the group chat. Born in 2007, based
         in Belgium, and always working on something new.
       </p>
-      <dl class="c-stats">
+      <dl class="c-stats js-count" data-in-view>
         {stats.map((stat) => (
           <div class="c-stats__item">
             <dt class="c-stats__label">{stat.label}</dt>
-            <dd class="c-stats__value">{stat.value}</dd>
+            <dd class="c-stats__value" data-from={stat.from}>{stat.value}</dd>
           </div>
         ))}
       </dl>

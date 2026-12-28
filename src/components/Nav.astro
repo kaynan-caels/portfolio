@@ -9,7 +9,7 @@ const path = Astro.url.pathname;
 const isActive = (itemPath: string) => path.startsWith(url(itemPath));
 ---
 
-<header class="c-nav js-nav" id="top">
+<header class="c-nav js-nav">
   <a class="c-nav__logo" href={url('/')} aria-label="Kaynan Caels — home">
     <span class="c-nav__logo-desktop"><Logo variant="wordmark" /></span>
     <span class="c-nav__logo-mobile"><Logo variant="monogram" /></span>

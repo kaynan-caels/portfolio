@@ -1,0 +1,603 @@
+// ==========================================================
+// COMPONENTS — About-pagina
+// c-about-hero, c-reveal, c-about-story, c-about-what,
+// c-about-skills, c-tags, c-about-info
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+// ---------- HERO ----------
+.c-about-hero {
+  overflow: clip; // rook blijft binnen de sectie
+  border-bottom: 1px solid $color-text;
+}
+
+.c-about-hero__inner {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: 2rem $gutter 3rem;
+
+  // Desktop: alles staat zoals in Figma (frame 1440 × 980).
+  // cqw = 1% van de breedte van deze box, dus alles schaalt mee.
+  @include mq('lg') {
+    display: block;
+    max-width: $container-max;
+    margin-inline: auto;
+    padding: 0;
+    container-type: inline-size;
+    aspect-ratio: 1440 / 980;
+  }
+}
+
+.c-about-hero__smoke {
+  &--accent {
+    @include smoke($color-accent, 90px, 0.5);
+    top: 30%;
+    left: -20%;
+    width: 120%;
+    height: 40%;
+
+    @include mq('lg') {
+      top: 9.72cqw;
+      left: 13.89cqw;
+      width: 69.44cqw;
+      height: 41.67cqw;
+    }
+  }
+
+  &--secondary {
+    @include smoke($color-secondary, 80px, 0.85);
+    display: none;
+
+    @include mq('lg') {
+      display: block;
+      top: 34.72cqw;
+      left: 55.56cqw;
+      width: 34.72cqw;
+      height: 27.78cqw;
+    }
+  }
+}
+
+.c-about-hero__title {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(5rem, 22vw, 15.625rem); // 80 → 250
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+
+  em {
+    display: block; // mobiel: "me" op een nieuwe regel
+    color: $color-secondary;
+  }
+
+  @include mq('lg') {
+    position: absolute;
+    top: 5.56cqw;
+    left: 2.78cqw;
+    font-size: 17.36cqw;
+    line-height: 1;
+
+    em { display: inline; }
+  }
+}
+
+.c-about-hero__portrait {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  aspect-ratio: 342 / 440;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @include mq('lg') {
+    position: absolute;
+    top: 16.67cqw;
+    left: 34.72cqw;
+    width: 30.56cqw;
+    aspect-ratio: 440 / 600;
+  }
+}
+
+// Kleur-rook óp de foto (zoals in Figma: multiply / screen)
+.c-about-hero__tint {
+  &--accent {
+    @include smoke($color-accent, 40px, 0.85);
+    top: 45%;
+    left: -25%;
+    width: 90%;
+    height: 50%;
+    mix-blend-mode: multiply;
+  }
+
+  &--secondary {
+    @include smoke($color-secondary, 40px, 0.8);
+    top: -10%;
+    left: 45%;
+    width: 80%;
+    height: 45%;
+    mix-blend-mode: multiply;
+  }
+
+  &--light {
+    @include smoke($color-bg-primary, 40px, 0.35);
+    top: 70%;
+    left: 10%;
+    width: 90%;
+    height: 40%;
+    mix-blend-mode: screen;
+  }
+}
+
+.c-about-hero__square,
+.c-about-hero__note {
+  display: none;
+}
+
+@include mq('lg') {
+  .c-about-hero__square {
+    position: absolute;
+    z-index: 3;
+    top: 52.78cqw;
+    left: 62.5cqw;
+    display: block;
+    width: 8.33cqw;
+    height: 8.33cqw;
+    background: $color-accent;
+  }
+
+  .c-about-hero__note {
+    position: absolute;
+    z-index: 3;
+    top: 38.89cqw;
+    left: 14.07cqw;
+    display: block;
+    font-family: $font-accent;
+    font-size: 3.61cqw; // 52px
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: $color-secondary;
+    white-space: nowrap;
+    transform: rotate(6deg);
+  }
+}
+
+// ---------- c-reveal: tekst komt uit de rook ----------
+.c-reveal__text {
+  position: relative;
+  display: inline-block;
+  animation: reveal-text 1.4s $ease-out 0.2s both;
+}
+
+.c-reveal__smoke {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  filter: blur(45px);
+  pointer-events: none;
+  animation: reveal-smoke 1.8s $ease-out 0.2s both;
+
+  &--1 {
+    top: -30%;
+    left: 5%;
+    width: 60%;
+    height: 160%;
+    background: rgba($color-accent, 0.75);
+    --drift: -12%;
+  }
+
+  &--2 {
+    top: -20%;
+    left: 40%;
+    width: 55%;
+    height: 150%;
+    background: rgba($color-secondary, 0.7);
+    --drift: 12%;
+  }
+}
+
+@keyframes reveal-text {
+  from {
+    opacity: 0.1;
+    filter: blur(11px);
+  }
+}
+
+@keyframes reveal-smoke {
+  to {
+    opacity: 0;
+    transform: translateX(var(--drift)) scale(1.3);
+  }
+}
+
+// ---------- STORY ----------
+.c-about-story {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 3rem;
+
+  @include mq('lg') {
+    grid-template-columns: 777fr 471fr;
+    gap: 4rem;
+    padding-block: 6rem;
+  }
+}
+
+.c-about-story__quote {
+  font-family: $font-display;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(2.75rem, 5.84vw, 5.25rem); // 44 → 84
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: $color-secondary;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' $font-display-opsz;
+
+  @include mq('lg') {
+    line-height: 1.46;
+  }
+}
+
+.c-about-story__text {
+  display: grid;
+  gap: 1.75rem;
+
+  @include mq('lg') {
+    gap: 2.5rem;
+  }
+}
+
+// ---------- THREE THINGS I LOVE ----------
+.c-about-what {
+  padding-block: 3.5rem;
+  background: $color-secondary;
+  color: $color-bg-primary;
+
+  @include mq('lg') {
+    padding-block: 7.5rem;
+  }
+}
+
+.c-about-what__title {
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.02em;
+
+  em { color: $color-accent; }
+
+  @include mq('lg') {
+    margin-bottom: 3rem;
+  }
+}
+
+.c-about-what__row {
+  display: grid;
+  gap: 2rem;
+  padding: 0;
+  list-style: none;
+
+  @include mq('md') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.c-about-what__item {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid $color-bg-primary;
+}
+
+.c-about-what__number {
+  justify-self: start;
+  font-family: $font-display;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(3.5rem, 5.5vw, 5rem); // 56 → 80
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: $color-accent;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' $font-display-opsz;
+}
+
+.c-about-what__name {
+  font-size: clamp(2rem, 3.4vw, 3rem); // 32 → 48
+}
+
+// ---------- TOOLBOX + GOOD TO KNOW ----------
+.c-about-skills {
+  display: grid;
+  gap: 3.5rem;
+  padding-block: 4rem 0; // mobiel: het petrol vak raakt de footer
+
+  @include mq('lg') {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 3rem;
+    padding-block: 7.5rem;
+  }
+}
+
+.c-about-skills__list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.c-about-skills__title {
+  font-style: italic;
+  font-size: $fs-h4;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: $color-secondary;
+}
+
+.c-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+// Een tag die je niet kan aanklikken: geen hover, geen active
+.c-tag--static {
+  &::before,
+  &::after { display: none; }
+
+  &:hover,
+  &:active { border-color: $color-text; }
+}
+
+.c-stats--spread {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid $color-text;
+
+  .c-stats__item { align-items: center; }
+}
+
+.c-about-info {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: 2.5rem $gutter;
+  margin-inline: calc(#{$gutter} * -1); // mobiel: tot aan de rand
+  background: $color-accent;
+
+  @include mq('lg') {
+    padding: 3rem;
+    margin-inline: 0;
+  }
+}
+
+.c-about-info__title {
+  font-family: $font-punch;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 3.4vw, 3rem); // 36 → 48
+  line-height: 1.05;
+  text-transform: uppercase;
+  font-variation-settings: normal;
+}
+
+.c-about-info__list {
+  width: 100%;
+}
+
+.c-about-info__row {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid $color-text;
+
+  @include mq('md') {
+    grid-template-columns: 10.625rem 1fr; // 170px | rest
+    gap: 1.5rem;
+  }
+}
+
+.c-about-info__label {
+  @include label;
+  padding-top: 0.2em;
+}
+
+.c-about-info__cv {
+  margin-top: 0.25rem;
+}
+
+// ==========================================================
+// BEWEGING op de About-pagina
+// Alles onder .has-js: zonder JavaScript staat alles gewoon stil
+// en zichtbaar. [data-in-view] krijgt .is-in-view (scripts/in-view.ts).
+// ==========================================================
+$about-ease: $ease-out;
+
+// ---------- hero: rook op de foto blijft traag bewegen ----------
+// (de parallax zit in scripts/parallax.ts)
+.c-about-hero__tint {
+  animation: tint-drift 9s $ease-in-out infinite alternate;
+
+  &--secondary { animation-duration: 11s; animation-direction: alternate-reverse; }
+  &--light { animation-duration: 7s; }
+}
+
+@keyframes tint-drift {
+  to { translate: 12% -8%; scale: 1.15; }
+}
+
+// "that's me!" + een getekende pijl naar de foto
+.c-about-hero__arrow {
+  display: none;
+}
+
+@include mq('lg') {
+  .c-about-hero__note {
+    animation: note-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s both;
+  }
+
+  .c-about-hero__arrow {
+    position: absolute;
+    z-index: 3;
+    top: 42.5cqw;
+    left: 23.5cqw;
+    display: block;
+    width: 10.5cqw;
+    overflow: visible;
+    fill: none;
+    stroke: $color-secondary;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    path {
+      stroke-dasharray: 1;
+      animation: arrow-draw 0.6s $about-ease 1.7s both;
+    }
+
+    path + path { animation-delay: 2.2s; animation-duration: 0.25s; }
+  }
+}
+
+@keyframes note-pop {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(0.6);
+  }
+}
+
+@keyframes arrow-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+// ---------- story: het citaat stijgt regel per regel ----------
+.c-about-story__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+
+  > span { display: inline-block; }
+}
+
+.has-js {
+  .c-about-story__line > span {
+    transform: translateY(110%);
+    transition: transform 0.7s $about-ease;
+  }
+
+  .c-about-story__line + .c-about-story__line > span { transition-delay: 0.12s; }
+
+  .c-about-story__quote.is-in-view .c-about-story__line > span {
+    transform: none;
+  }
+
+  .c-about-story__text,
+  .c-about-what__title {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 0.7s $about-ease 0.25s, transform 0.7s $about-ease 0.25s;
+
+    &.is-in-view {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .c-about-what__title { transition-delay: 0s; }
+}
+
+// ---------- three things: de lijn tekent, dan komt de inhoud ----------
+.has-js .c-about-what__item {
+  border-top-color: transparent;
+  background: linear-gradient($color-bg-primary, $color-bg-primary) top left / 0 1px no-repeat;
+  transition: background-size 0.8s $about-ease calc(var(--i) * 0.15s);
+
+  > * {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.6s $about-ease,
+      transform 0.6s $about-ease;
+  }
+
+  > :nth-child(1) { transition-delay: calc(var(--i) * 0.15s + 0.3s); }
+  > :nth-child(2) { transition-delay: calc(var(--i) * 0.15s + 0.4s); }
+  > :nth-child(3) { transition-delay: calc(var(--i) * 0.15s + 0.5s); }
+
+  &.is-in-view {
+    background-size: 100% 1px;
+
+    > * {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+// ---------- toolbox: tags vallen één voor één op hun plek ----------
+.has-js .c-tags {
+  .c-tag {
+    opacity: 0;
+    transform: translateY(0.75rem) rotate(-4deg);
+    transition:
+      opacity 0.4s $about-ease calc(var(--i) * 0.04s),
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 0.04s);
+  }
+
+  &.is-in-view .c-tag {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ---------- good to know: het vak veegt open, dan de rijen ----------
+.has-js .c-about-info {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s $ease-in-out;
+
+  .c-about-info__title,
+  .c-about-info__cv {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition:
+      opacity 0.5s $about-ease 0.5s,
+      transform 0.5s $about-ease 0.5s;
+  }
+
+  .c-about-info__cv { transition-delay: 1.2s; }
+
+  .c-about-info__row {
+    border-top-color: transparent;
+    background: linear-gradient($color-text, $color-text) top left / 0 1px no-repeat;
+    transition: background-size 0.6s $about-ease calc(0.6s + var(--i) * 0.12s);
+
+    > * {
+      opacity: 0;
+      transition: opacity 0.5s $about-ease calc(0.75s + var(--i) * 0.12s);
+    }
+  }
+
+  &.is-in-view {
+    clip-path: inset(0);
+
+    .c-about-info__title,
+    .c-about-info__cv {
+      opacity: 1;
+      transform: none;
+    }
+
+    .c-about-info__row {
+      background-size: 100% 1px;
+
+      > * { opacity: 1; }
+    }
+  }
+}
