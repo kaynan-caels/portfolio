@@ -30,9 +30,17 @@
   transform: translateX(100%);
 }
 
+.c-lang[hidden] {
+  display: none; // verborgen als de Translator API niet werkt
+}
+
 .c-lang__option {
   position: relative; // boven de pil
   display: grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   place-items: center;
   font-family: $font-label;
   font-weight: 600;
@@ -40,9 +48,18 @@
   letter-spacing: $ls-label;
   text-decoration: none;
 
-  &[aria-current='true'] {
+  &[aria-pressed='true'] {
     color: $color-bg-primary;
   }
+}
+
+// Bezig met vertalen: de pil "ademt" even
+.c-lang--busy .c-lang__pill {
+  animation: lang-busy 1s $ease-in-out infinite alternate;
+}
+
+@keyframes lang-busy {
+  to { opacity: 0.45; }
 }
 
 // Op het bordeaux menu: lichte rand en tekst

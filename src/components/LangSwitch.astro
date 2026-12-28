@@ -1,15 +1,16 @@
 ---
-// c-lang: EN / NL schakelaar (animatie 22: de pil schuift).
-// De echte vertaling (i18n) koppelen we later; nu is EN actief.
+// c-lang: EN / NL schakelaar.
+// Engels is de basis. NL vertaalt de pagina live met de Translator API
+// (ingebouwd in Chrome/Edge op desktop). Werkt de API niet, dan blijft
+// de knop verborgen (zie src/scripts/translate.ts).
 interface Props {
-  current?: 'en' | 'nl';
   modifier?: string; // bv. 'c-lang--light' op het bordeaux menu
 }
-const { current = 'en', modifier = '' } = Astro.props;
+const { modifier = '' } = Astro.props;
 ---
 
-<div class:list={['c-lang', modifier, { 'c-lang--nl': current === 'nl' }]} role="group" aria-label="Language">
+<div class:list={['c-lang', 'js-lang', modifier]} role="group" aria-label="Language" translate="no" hidden>
   <span class="c-lang__pill" aria-hidden="true"></span>
-  <a class="c-lang__option" href="#" lang="en" aria-current={current === 'en' ? 'true' : undefined}>EN</a>
-  <a class="c-lang__option" href="#" lang="nl" aria-current={current === 'nl' ? 'true' : undefined}>NL</a>
+  <button class="c-lang__option" type="button" data-lang="en" aria-pressed="true">EN</button>
+  <button class="c-lang__option" type="button" data-lang="nl" aria-pressed="false">NL</button>
 </div>

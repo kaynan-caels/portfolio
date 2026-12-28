@@ -111,5 +111,6 @@
 
 .c-menu__social {
   @include label;
+  margin-left: auto; // blijft rechts, ook als de taalknop verborgen is
   text-decoration: none;
 }
