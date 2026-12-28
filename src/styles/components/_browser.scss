@@ -1,0 +1,49 @@
+// ==========================================================
+// COMPONENTS — c-browser: een strak browservenster rond een screenshot
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-browser {
+  border: 1.5px solid $color-text;
+  background: $color-bg-primary;
+}
+
+.c-browser__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.75rem;
+  padding-inline: 0.625rem;
+  border-bottom: 1.5px solid $color-text;
+}
+
+.c-browser__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: $color-text;
+
+  &:nth-child(1) { background: $color-secondary; }
+  &:nth-child(2) { background: $color-accent; }
+}
+
+.c-browser__url {
+  flex: 1;
+  margin-left: 0.5rem;
+  overflow: hidden;
+  font-family: $font-label;
+  font-weight: 600;
+  font-size: 0.6875rem; // 11px
+  letter-spacing: 0.08em;
+  color: rgba($color-text, 0.6);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.5s $ease-out;
+}
+
+.c-browser__screen {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: $color-text;
+}

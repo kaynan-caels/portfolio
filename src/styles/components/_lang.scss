@@ -1,0 +1,69 @@
+// ==========================================================
+// COMPONENTS — c-lang (EN / NL, animatie 22)
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-lang {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  width: 5.75rem;     // 92px
+  height: 2.125rem;   // 34px
+  padding: 0.25rem;
+  border: 1px solid $color-text;
+  border-radius: 999px;
+}
+
+.c-lang__pill {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: calc(50% - 0.25rem);
+  height: calc(100% - 0.5rem);
+  border-radius: 999px;
+  background: $color-accent;
+  transition: transform $duration-fast $ease-in-out;
+}
+
+.c-lang--nl .c-lang__pill {
+  transform: translateX(100%);
+}
+
+.c-lang[hidden] {
+  display: none; // verborgen als de Translator API niet werkt
+}
+
+.c-lang__option {
+  position: relative; // boven de pil
+  display: grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  place-items: center;
+  font-family: $font-label;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: $ls-label;
+  text-decoration: none;
+
+  &[aria-pressed='true'] {
+    color: $color-bg-primary;
+  }
+}
+
+// Bezig met vertalen: de pil "ademt" even
+.c-lang--busy .c-lang__pill {
+  animation: lang-busy 1s $ease-in-out infinite alternate;
+}
+
+@keyframes lang-busy {
+  to { opacity: 0.45; }
+}
+
+// Op het bordeaux menu: lichte rand en tekst
+.c-lang--light {
+  border-color: $color-bg-primary;
+  color: $color-bg-primary;
+}

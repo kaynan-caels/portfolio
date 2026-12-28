@@ -9,3 +9,7 @@ $breakpoints: (
 
 $container-max: 90rem;    // 1440px
 $gutter: clamp(1.5rem, 5vw, 4rem); // 24 → 64
+
+// hoogte van de sticky nav (mobiel / desktop)
+$nav-height: 4.5rem;     // 72px
+$nav-height-lg: 6.3rem;  // 101px

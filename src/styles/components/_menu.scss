@@ -1,0 +1,116 @@
+// ==========================================================
+// COMPONENTS — c-menu (hamburgermenu op mobiel)
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.5rem 2.5rem;
+  overflow: hidden;
+  background: $color-secondary;
+  color: $color-bg-primary;
+  transform: translateY(-100%);
+  transition: transform 0.4s $ease-out;
+
+  &--open {
+    transform: translateY(0);
+  }
+
+  @include mq('lg') { display: none; }
+}
+
+.c-menu__smoke {
+  position: absolute;
+  left: -5rem;
+  bottom: 20%;
+  width: 20rem;
+  height: 16rem;
+  border-radius: 50%;
+  background: $color-accent;
+  opacity: 0.45;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.c-menu__top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.c-menu__logo {
+  font-family: $font-display;
+  font-weight: 900;
+  font-size: 1.75rem;
+  text-decoration: none;
+  font-variation-settings: 'opsz' $font-display-opsz;
+}
+
+.c-menu__close {
+  @include label;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border: 0;
+  background: none;
+
+  svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+}
+
+.c-menu__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 6rem;
+}
+
+.c-menu__link {
+  align-self: flex-start;
+  font-family: $font-display;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 4rem;
+  line-height: 1;
+  text-decoration: none;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' $font-display-opsz;
+
+  &:active {
+    color: $color-accent;
+  }
+
+  // Actieve pagina: petrol met een lijn eronder
+  &[aria-current='page'] {
+    color: $color-accent;
+    text-decoration: underline 4px;
+    text-underline-offset: 0.12em;
+  }
+}
+
+.c-menu__bottom {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.c-menu__social {
+  @include label;
+  margin-left: auto; // blijft rechts, ook als de taalknop verborgen is
+  text-decoration: none;
+}

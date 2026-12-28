@@ -1,0 +1,174 @@
+// ==========================================================
+// COMPONENTS — c-hero (Home, animatie 02: naam schuift binnen)
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-hero {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem $gutter;
+  overflow: hidden;
+
+  @include mq('lg') {
+    min-height: 53.75rem; // 860px
+    padding: 0 4rem 5rem;
+    gap: 0;
+  }
+}
+
+.c-hero__smoke {
+  &--accent {
+    @include smoke($color-accent, 180px, 0.9);
+    top: 4rem;
+    right: -6rem;
+    width: 48rem;
+    height: 32rem;
+  }
+
+  &--secondary {
+    @include smoke($color-secondary, 160px, 0.7);
+    top: 26rem;
+    left: 30%;
+    width: 27rem;
+    height: 21rem;
+  }
+}
+
+// De grote naam
+.c-hero__name {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  font-size: clamp(5.75rem, 23vw, 20.625rem); // 92 → 330
+  line-height: 1;
+  letter-spacing: -0.03em;
+
+  @include mq('lg') {
+    justify-content: center;
+  }
+}
+
+.c-hero__kay,
+.c-hero__nan {
+  display: inline-block;
+  animation: 1.1s $ease-out 0.3s both;
+}
+
+.c-hero__kay {
+  animation-name: name-in-left;
+}
+
+.c-hero__nan {
+  color: $color-secondary;
+  font-style: italic;
+  animation-name: name-in-right;
+}
+
+@keyframes name-in-left {
+  from {
+    opacity: 0;
+    filter: blur(16px);
+    transform: translateX(-10rem);
+  }
+}
+
+@keyframes name-in-right {
+  from {
+    opacity: 0;
+    filter: blur(16px);
+    transform: translateX(10rem);
+  }
+}
+
+// Portret
+.c-hero__portrait {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 342 / 440;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @include mq('lg') {
+    position: absolute;
+    top: 15.25rem;
+    left: 41.9%;
+    width: 25rem;      // 400
+    aspect-ratio: 400 / 540;
+  }
+}
+
+.c-hero__portrait-smoke {
+  mix-blend-mode: multiply;
+
+  &--1 {
+    @include smoke($color-accent, 72px, 0.6);
+    left: -25%;
+    bottom: -10%;
+    width: 90%;
+    height: 50%;
+  }
+
+  &--2 {
+    @include smoke($color-secondary, 72px, 0.55);
+    top: -10%;
+    right: -30%;
+    width: 80%;
+    height: 45%;
+  }
+}
+
+.c-hero__square {
+  display: none;
+
+  @include mq('lg') {
+    position: absolute;
+    top: 39.4rem;
+    left: 65.5%;
+    z-index: 3;
+    display: block;
+    width: 7.5rem;
+    height: 7.5rem;
+    background: $color-accent;
+  }
+}
+
+.c-hero__accent {
+  display: none;
+
+  @include mq('lg') {
+    position: absolute;
+    top: 24.5rem;
+    left: 73.8%;
+    z-index: 3;
+    display: block;
+    font-family: $font-accent;
+    font-size: 4rem;
+    color: $color-secondary;
+    transform: rotate(-6deg);
+  }
+}
+
+.c-hero__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+
+  @include mq('lg') {
+    align-self: end;
+    max-width: 23.75rem; // 380
+    margin-top: 10rem;
+  }
+}
+
+.c-hero__intro {
+  font-size: $fs-intro;
+}

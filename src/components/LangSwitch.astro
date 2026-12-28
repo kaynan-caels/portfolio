@@ -1,0 +1,16 @@
+---
+// c-lang: EN / NL schakelaar.
+// Engels is de basis. NL vertaalt de pagina live met de Translator API
+// (ingebouwd in Chrome/Edge op desktop). Werkt de API niet, dan blijft
+// de knop verborgen (zie src/scripts/translate.ts).
+interface Props {
+  modifier?: string; // bv. 'c-lang--light' op het bordeaux menu
+}
+const { modifier = '' } = Astro.props;
+---
+
+<div class:list={['c-lang', 'js-lang', modifier]} role="group" aria-label="Language" translate="no" hidden>
+  <span class="c-lang__pill" aria-hidden="true"></span>
+  <button class="c-lang__option" type="button" data-lang="en" aria-pressed="true">EN</button>
+  <button class="c-lang__option" type="button" data-lang="nl" aria-pressed="false">NL</button>
+</div>

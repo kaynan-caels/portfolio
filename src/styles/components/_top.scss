@@ -1,0 +1,52 @@
+// ==========================================================
+// COMPONENTS — c-top (terug naar boven, animatie 26)
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-top {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  overflow: hidden;
+  border: 1.5px solid $color-secondary;
+  border-radius: 50%;
+  background: $color-bg-primary;
+  color: $color-secondary;
+  transition: background-color $duration-fast $ease-out, color $duration-fast $ease-out;
+}
+
+.c-top__arrow {
+  position: absolute;
+  width: 1rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s $ease-out;
+}
+
+.c-top__arrow--2 {
+  transform: translateY(3.25rem); // wacht onder de cirkel (volledig onzichtbaar)
+}
+
+@mixin top-active {
+  background: $color-secondary;
+  color: $color-bg-primary;
+
+  .c-top__arrow--1 { transform: translateY(-3.25rem); } // schiet omhoog
+  .c-top__arrow--2 { transform: translateY(0); }     // komt van onder
+}
+
+.c-top {
+  @include hover { @include top-active; }
+
+  &:focus-visible,
+  &:active {
+    @include top-active;
+  }
+}

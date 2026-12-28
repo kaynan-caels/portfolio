@@ -1,0 +1,144 @@
+// ==========================================================
+// COMPONENTS — c-nav (mobile first)
+// Slimme sticky nav: compact na scrollen, verdwijnt naar beneden,
+// komt terug naar boven, en een petrol leesvoortgang-lijn.
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: $nav-height;
+  padding: 0.75rem 1.5rem;
+  background: rgba($color-bg-primary, 0.92);
+  border-bottom: 1px solid $color-text;
+  backdrop-filter: blur(12px);
+  transition:
+    transform 0.5s $ease-out,
+    min-height 0.4s $ease-out,
+    border-color 0.4s $ease-out;
+
+  @include mq('lg') {
+    min-height: $nav-height-lg;
+    padding: 0 4rem 0 1.5rem;
+  }
+}
+
+// compact: lager, en de lijn onderaan wordt lichter
+.c-nav--compact {
+  border-color: rgba($color-text, 0.15);
+
+  @include mq('lg') {
+    min-height: $nav-height;
+  }
+}
+
+// weg tijdens naar beneden scrollen
+.c-nav--hidden {
+  transform: translateY(-100%);
+}
+
+// leesvoortgang: de inktlijn groeit van links naar rechts
+.c-nav__progress {
+  --progress: 0;
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 3px;
+  background: $color-accent;
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+}
+
+.c-nav__logo {
+  display: grid; // beide logo's op dezelfde plek, zodat ze in elkaar overgaan
+  text-decoration: none;
+}
+
+.c-nav__logo-desktop,
+.c-nav__logo-mobile {
+  grid-area: 1 / 1;
+  align-self: center;
+  transition:
+    opacity 0.35s $ease-out,
+    transform 0.45s $ease-out;
+}
+
+.c-nav__logo-desktop {
+  display: none;
+
+  @include mq('lg') {
+    display: block;
+  }
+}
+
+.c-nav__logo-mobile {
+  display: block;
+}
+
+// desktop: woordmerk zichtbaar, KC verborgen …
+@include mq('lg') {
+  .c-nav__logo-mobile {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.8);
+  }
+
+  // … en bij compact wisselen ze: woordmerk weg, KC erin
+  .c-nav--compact {
+    .c-nav__logo-desktop {
+      opacity: 0;
+      transform: translateY(-0.5rem) scale(0.8);
+      pointer-events: none;
+    }
+
+    .c-nav__logo-mobile {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+// Desktop-links
+.c-nav__list {
+  display: none;
+
+  @include mq('lg') {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+}
+
+.c-nav__link {
+  @include label;
+  @include ink-line;
+}
+
+// Mobiele menu-knop
+.c-nav__toggle {
+  @include label;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+
+  @include mq('lg') {
+    display: none;
+  }
+}
+
+.c-nav__burger {
+  width: 1.25rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}

@@ -1,0 +1,11 @@
+// ==========================================================
+// TOOLS — smoke: een wazige vlek kleur (de "rook" uit je stijl)
+// ==========================================================
+@mixin smoke($color, $blur: 120px, $opacity: 1) {
+  position: absolute;
+  border-radius: 50%;
+  background: $color;
+  opacity: $opacity;
+  filter: blur($blur);
+  pointer-events: none;
+}

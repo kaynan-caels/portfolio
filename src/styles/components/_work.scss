@@ -1,0 +1,90 @@
+// ==========================================================
+// COMPONENTS — c-work (Selected work op Home)
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-work {
+  position: relative;
+  overflow: hidden;
+  background: $color-secondary;
+  color: $color-bg-primary;
+}
+
+.c-work__outline {
+  display: none;
+
+  @include mq('lg') {
+    position: absolute;
+    top: 0;
+    right: 1.25rem;
+    display: block;
+    font-family: $font-punch;
+    font-size: 23.75rem; // 380
+    line-height: 1;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 2px $color-bg-primary;
+    pointer-events: none;
+  }
+}
+
+.c-work__inner {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 4rem;
+
+  @include mq('lg') {
+    gap: 2.5rem;
+    padding-block: 7.5rem;
+  }
+}
+
+.c-work__title {
+  em {
+    font-style: italic;
+  }
+}
+
+.c-work__grid {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 2rem;
+  }
+}
+
+.c-work__item {
+  display: grid;
+  gap: 0.75rem;
+
+  // de kaarten staan op verschillende hoogtes (zoals in Figma)
+  @include mq('lg') {
+    &:nth-child(2) { padding-top: 7.5rem; }
+    &:nth-child(3) { padding-top: 3rem; }
+  }
+}
+
+.c-work__number {
+  font-family: $font-display;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(3.5rem, 6vw, 5.5rem); // 56 → 88
+  line-height: 1;
+  color: $color-accent;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' $font-display-opsz;
+}
+
+.c-work__all {
+  @include label;
+  @include ink-line;
+  justify-self: start;
+  margin-top: 0.5rem;
+}

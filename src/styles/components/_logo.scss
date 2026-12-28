@@ -1,0 +1,51 @@
+// ==========================================================
+// COMPONENTS — c-logo
+// ==========================================================
+@use '../settings' as *;
+
+.c-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: $color-text;
+}
+
+.c-logo__name {
+  font-family: $font-display;
+  font-weight: 900;
+  font-size: 2.25rem; // 36px, zoals in de nav in Figma
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' $font-display-opsz;
+}
+
+.c-logo__accent {
+  color: $color-secondary;
+}
+
+.c-logo__rule {
+  width: 5.5rem;
+  height: 1px;
+  background: $color-text;
+}
+
+.c-logo__tagline {
+  font-family: $font-label;
+  font-weight: 600;
+  font-size: 0.5625rem; // 9px: klein, maar nog leesbaar
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  b {
+    font-weight: 600;
+    color: $color-secondary;
+  }
+}
+
+// Monogram "KC" (mobiel)
+.c-logo--monogram .c-logo__name {
+  font-size: 1.75rem;
+  letter-spacing: -0.12em;
+}

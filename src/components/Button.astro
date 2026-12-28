@@ -1,0 +1,16 @@
+---
+// c-button: knop met rook-hover. Is er een href, dan wordt het een link.
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'light';
+  type?: 'button' | 'submit';
+}
+const { href, variant = 'primary', type = 'button' } = Astro.props;
+const classes = ['c-button', `c-button--${variant}`];
+---
+
+{href ? (
+  <a class:list={classes} href={href}><span class="c-button__label"><slot /></span></a>
+) : (
+  <button class:list={classes} type={type}><span class="c-button__label"><slot /></span></button>
+)}

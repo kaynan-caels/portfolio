@@ -1,0 +1,127 @@
+---
+// c-nav: navigatie bovenaan elke pagina.
+// Desktop: woordmerk + links + taal. Mobiel: monogram + "Menu"-knop + menu.
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { navItems, url, site } from '../config/site';
+
+const path = Astro.url.pathname;
+const isActive = (itemPath: string) => path.startsWith(url(itemPath));
+---
+
+<header class="c-nav js-nav" id="top">
+  <a class="c-nav__logo" href={url('/')} aria-label="Kaynan Caels — home">
+    <span class="c-nav__logo-desktop"><Logo variant="wordmark" /></span>
+    <span class="c-nav__logo-mobile"><Logo variant="monogram" /></span>
+  </a>
+  <span class="c-nav__progress js-nav-progress" aria-hidden="true"></span>
+
+  <!-- Desktop -->
+  <nav class="c-nav__list" aria-label="Main">
+    {navItems.map((item) => (
+      <a class="c-nav__link" href={url(item.path)} aria-current={isActive(item.path) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+    <LangSwitch />
+  </nav>
+
+  <!-- Mobiel -->
+  <button class="c-nav__toggle js-menu-open" type="button" aria-expanded="false" aria-controls="menu">
+    Menu
+    <svg class="c-nav__burger" viewBox="0 0 20 14" aria-hidden="true">
+      <path d="M0 1h20M0 7h20M0 13h20" />
+    </svg>
+  </button>
+</header>
+
+<div class="c-menu js-menu" id="menu" hidden>
+  <span class="c-menu__smoke" aria-hidden="true"></span>
+  <div class="c-menu__top">
+    <a class="c-menu__logo" href={url('/')} translate="no">Kaynan</a>
+    <button class="c-menu__close js-menu-close" type="button">
+      Close
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" /></svg>
+    </button>
+  </div>
+  <nav class="c-menu__list" aria-label="Mobile">
+    <a class="c-menu__link" href={url('/')} aria-current={path === url('/') || path === url('') ? 'page' : undefined}>Home</a>
+    {navItems.map((item) => (
+      <a class="c-menu__link" href={url(item.path)} aria-current={isActive(item.path) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+  <div class="c-menu__bottom">
+    <LangSwitch modifier="c-lang--light" />
+    <a class="c-menu__social" href={site.linkedin} target="_blank" rel="noopener">LinkedIn →</a>
+  </div>
+</div>
+
+<script>
+  // Hamburgermenu: openen, sluiten, Escape, en de focus netjes verplaatsen.
+  const openButton = document.querySelector<HTMLButtonElement>('.js-menu-open');
+  const closeButton = document.querySelector<HTMLButtonElement>('.js-menu-close');
+  const menu = document.querySelector<HTMLElement>('.js-menu');
+
+  function openMenu() {
+    if (!menu || !openButton) return;
+    menu.hidden = false;
+    requestAnimationFrame(() => menu.classList.add('c-menu--open')); // start de animatie
+    openButton.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('is-menu-open'); // pagina niet laten scrollen
+    closeButton?.focus();
+  }
+
+  function closeMenu() {
+    if (!menu || !openButton) return;
+    menu.classList.remove('c-menu--open');
+    openButton.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('is-menu-open');
+    menu.addEventListener('transitionend', () => (menu.hidden = true), { once: true });
+    openButton.focus();
+  }
+
+  // Slimme nav:
+  // - na een stukje scrollen wordt hij compact (woordmerk → KC)
+  // - naar beneden scrollen: hij schuift weg; naar boven: hij komt terug
+  // - de petrol lijn onderaan toont hoe ver je op de pagina bent
+  const nav = document.querySelector<HTMLElement>('.js-nav');
+  const progress = document.querySelector<HTMLElement>('.js-nav-progress');
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  function updateNav() {
+    if (!nav) return;
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    nav.classList.toggle('c-nav--compact', y > 80);
+    const goingDown = y > lastY + 4;
+    const goingUp = y < lastY - 4;
+    if (goingDown && y > 400 && !document.body.classList.contains('is-menu-open')) nav.classList.add('c-nav--hidden');
+    if (goingUp || y < 400) nav.classList.remove('c-nav--hidden');
+    progress?.style.setProperty('--progress', String(max > 0 ? y / max : 0));
+    lastY = y;
+    ticking = false;
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        requestAnimationFrame(updateNav);
+        ticking = true;
+      }
+    },
+    { passive: true },
+  );
+  // ook terugkomen als je met Tab in de nav komt
+  nav?.addEventListener('focusin', () => nav.classList.remove('c-nav--hidden'));
+  updateNav();
+
+  openButton?.addEventListener('click', openMenu);
+  closeButton?.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu && !menu.hidden) closeMenu();
+  });
+</script>
