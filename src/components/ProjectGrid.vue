@@ -54,7 +54,12 @@ const visible = computed(() =>
       <li v-for="project in visible" :key="project.id" class="c-work__item">
         <span class="c-work__number" aria-hidden="true">{{ project.number }}</span>
         <a class="c-project-card" :href="project.href">
-          <div class="c-project-card__image">
+          <div class="c-project-card__image c-browser">
+            <div class="c-browser__bar" aria-hidden="true">
+              <span class="c-browser__dot"></span><span class="c-browser__dot"></span><span class="c-browser__dot"></span>
+              <span class="c-browser__url" translate="no">kaynancaels.be/{{ project.id }}</span>
+            </div>
+            <div class="c-browser__screen">
             <img
               v-if="project.image"
               :src="project.image.src"
@@ -67,6 +72,7 @@ const visible = computed(() =>
               decoding="async"
             />
             <span v-else class="c-project-card__placeholder" aria-hidden="true">{{ project.title }}</span>
+            </div>
           </div>
           <div class="c-project-card__body">
             <p class="c-project-card__meta">Nº {{ project.number }} — {{ project.category }} · {{ project.year }}</p>

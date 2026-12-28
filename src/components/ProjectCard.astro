@@ -13,12 +13,18 @@ const href = url(`/work/${project.id}/`);
 ---
 
 <a class="c-project-card" href={href}>
-  <div class="c-project-card__image">
-    {cover ? (
-      <Image src={cover} alt={coverAlt ?? ''} widths={[416, 832]} sizes="(min-width: 64rem) 416px, 100vw" />
-    ) : (
-      <span class="c-project-card__placeholder" aria-hidden="true">{title}</span>
-    )}
+  <div class="c-project-card__image c-browser">
+    <div class="c-browser__bar" aria-hidden="true">
+      <span class="c-browser__dot"></span><span class="c-browser__dot"></span><span class="c-browser__dot"></span>
+      <span class="c-browser__url" translate="no">kaynancaels.be/{project.id}</span>
+    </div>
+    <div class="c-browser__screen">
+      {cover ? (
+        <Image src={cover} alt={coverAlt ?? ''} widths={[416, 832]} sizes="(min-width: 64rem) 416px, 100vw" />
+      ) : (
+        <span class="c-project-card__placeholder" aria-hidden="true">{title}</span>
+      )}
+    </div>
   </div>
   <div class="c-project-card__body">
     <p class="c-project-card__meta">Nº {number} — {category} · {year}</p>

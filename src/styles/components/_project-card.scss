@@ -12,9 +12,7 @@
 }
 
 .c-project-card__image {
-  aspect-ratio: 416 / 300;
   overflow: hidden;
-  background: $color-text;
   transition: box-shadow 0.5s $ease-out;
 
   img {
@@ -80,6 +78,10 @@
 
   .c-project-card__image img {
     transform: scale(1.05);
+  }
+
+  .c-browser__url {
+    color: $color-secondary;
   }
 
   .c-project-card__title {
