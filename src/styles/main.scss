@@ -19,5 +19,10 @@
 @use 'components/button';
 @use 'components/top';
 @use 'components/footer';
-@use 'components/intro';
+@use 'components/hero';
+@use 'components/ticker';
+@use 'components/manifest';
+@use 'components/work';
+@use 'components/project-card';
+@use 'components/about-teaser';
 @use 'utilities/visually-hidden';

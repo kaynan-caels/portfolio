@@ -1,0 +1,103 @@
+// ==========================================================
+// COMPONENTS — c-manifest (+ sticky "01" op desktop)
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-manifest {
+  @include mq('lg') {
+    height: 220vh; // de "baan": zolang je hierin scrolt, blijft de sectie staan
+  }
+}
+
+.c-manifest__sticky {
+  @include mq('lg') {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100vh;
+  }
+}
+
+.c-manifest__inner {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 4rem;
+
+  @include mq('lg') {
+    gap: 2rem;
+    padding-block: 7.5rem;
+  }
+}
+
+.c-manifest__title {
+  position: relative;
+  z-index: 1;
+  font-family: $font-punch;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 8.9vw, 8rem); // 44 → 128
+  line-height: 1.05;
+  text-transform: uppercase;
+
+  span {
+    color: $color-secondary;
+  }
+}
+
+.c-manifest__text {
+  max-width: 40rem;
+}
+
+.c-manifest__accent {
+  font-family: $font-accent;
+  font-size: clamp(1.875rem, 3.6vw, 3.25rem); // 30 → 52
+  color: $color-secondary;
+  transform: rotate(-7deg);
+  justify-self: start;
+
+  @include mq('lg') {
+    position: absolute;
+    top: 27.5rem;
+    left: 56%;
+  }
+}
+
+// De "01" (alleen op desktop, zoals in Figma)
+.c-outline {
+  --fill: 0;
+  display: none;
+
+  @include mq('lg') {
+    position: absolute;
+    top: 1.9rem;
+    right: 0;
+    display: block;
+    font-family: $font-display;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 24.75rem;
+    line-height: 1;
+    font-optical-sizing: none;
+    font-variation-settings: 'opsz' $font-display-opsz;
+  }
+}
+
+.c-outline__stroke {
+  color: transparent;
+  -webkit-text-stroke: 2px $color-text;
+}
+
+.c-outline__fill {
+  position: absolute;
+  inset: 0;
+  color: $color-secondary;
+  clip-path: inset(calc((1 - var(--fill)) * 100%) 0 0 0); // van onder naar boven
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-manifest { height: auto; }
+  .c-manifest__sticky { position: static; height: auto; }
+  .c-outline { --fill: 1; }
+}

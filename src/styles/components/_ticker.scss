@@ -1,0 +1,52 @@
+// ==========================================================
+// COMPONENTS — c-ticker (animatie 05: band die blijft draaien)
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-ticker {
+  padding-block: 1.5rem;
+  overflow: hidden;
+
+  @include mq('lg') {
+    padding-block: 1.75rem;
+  }
+}
+
+.c-ticker__band {
+  width: 110%;
+  margin-left: -5%;
+  background: $color-accent;
+  transform: rotate(-2deg);
+}
+
+.c-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker 41s linear infinite;
+}
+
+.c-ticker__group {
+  display: flex;
+}
+
+.c-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem 0.75rem 0;
+  font-family: $font-punch;
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem); // 24 → 40
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.c-ticker__star {
+  font-size: 0.6em;
+}
+
+// 2 kopieën naast elkaar: na -50% staat kopie 2 waar kopie 1 stond → naadloos
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}

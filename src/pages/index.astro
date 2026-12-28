@@ -1,13 +1,149 @@
 ---
-// Tijdelijke testpagina: zie je de juiste fonts en kleuren? Dan werkt de setup.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { url } from '../config/site';
+import portrait from '../assets/images/kaynan-portrait.webp';
+
+const featured = (await getCollection('projects'))
+  .filter((project) => project.data.featured)
+  .sort((a, b) => a.data.featured! - b.data.featured!);
+
+const tickerWords = ['Design', 'Code', 'Photography', 'Illustration', 'Branding'];
+const stats = [
+  { value: '∞', label: 'Styles' },
+  { value: '6', label: 'Projects' },
+  { value: '0', label: 'Boring websites' },
+];
 ---
 
 <BaseLayout>
-  <section class="c-intro o-container">
-    <p class="c-intro__label">Portfolio — coming soon</p>
-    <h1 class="c-intro__title" translate="no">Kay<em>nan</em></h1>
-    <p class="c-intro__accent" translate="no">be iconic</p>
-    <a class="c-intro__link" href="https://github.com/kaynan-caels/portfolio">View the code →</a>
+  <!-- HERO -->
+  <section class="c-hero">
+    <span class="c-hero__smoke c-hero__smoke--accent" aria-hidden="true"></span>
+    <span class="c-hero__smoke c-hero__smoke--secondary" aria-hidden="true"></span>
+
+    <h1 class="c-hero__name" translate="no">
+      <span class="c-hero__kay">Kay</span><span class="c-hero__nan">nan</span>
+    </h1>
+
+    <div class="c-hero__portrait">
+      <Image src={portrait} alt="Portrait of Kaynan" widths={[400, 800]} sizes="(min-width: 64rem) 400px, 100vw" loading="eager" />
+      <span class="c-hero__portrait-smoke c-hero__portrait-smoke--1" aria-hidden="true"></span>
+      <span class="c-hero__portrait-smoke c-hero__portrait-smoke--2" aria-hidden="true"></span>
+    </div>
+    <span class="c-hero__square" aria-hidden="true"></span>
+    <p class="c-hero__accent" aria-hidden="true" translate="no">be iconic</p>
+
+    <div class="c-hero__content">
+      <p class="c-hero__intro">
+        Web designer &amp; developer with a love for design and photography. I create bold websites that look good,
+        feel right and work on every screen.
+      </p>
+      <Button href={url('/work/')}>View work →</Button>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="c-ticker" aria-hidden="true">
+    <div class="c-ticker__band">
+      <div class="c-ticker__track">
+        {[0, 1].map(() => (
+          <span class="c-ticker__group">
+            {tickerWords.map((word) => <span class="c-ticker__item">{word}<span class="c-ticker__star">✦</span></span>)}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- MANIFEST -->
+  <section class="c-manifest js-pin">
+    <div class="c-manifest__sticky">
+      <div class="c-manifest__inner o-container">
+        <h2 class="c-manifest__title">Precise by nature.<br /><span>Iconic</span> by design.</h2>
+        <p class="c-manifest__text">
+          I check every pixel, every colour and every line of code. Twice. Because the small details make the biggest
+          difference. Add a head full of unique ideas, and you get websites that make a big impression.
+        </p>
+        <p class="c-outline js-outline" aria-hidden="true">
+          <span class="c-outline__stroke">01</span>
+          <span class="c-outline__fill">01</span>
+        </p>
+        <p class="c-manifest__accent" aria-hidden="true" translate="no">pinky promise</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="c-work">
+    <span class="c-work__outline" aria-hidden="true">Work</span>
+    <div class="o-container c-work__inner">
+      <h2 class="c-work__title">Selected <em>work</em></h2>
+      <ol class="c-work__grid">
+        {featured.map((project) => (
+          <li class="c-work__item">
+            <span class="c-work__number" aria-hidden="true">{project.data.number}</span>
+            <ProjectCard project={project} />
+          </li>
+        ))}
+      </ol>
+      <a class="c-work__all" href={url('/work/')}>View all work →</a>
+    </div>
+  </section>
+
+  <!-- ABOUT TEASER -->
+  <section class="c-about-teaser o-container">
+    <div class="c-about-teaser__photo">
+      <Image src={portrait} alt="" widths={[520, 1040]} sizes="(min-width: 64rem) 520px, 100vw" />
+      <span class="c-about-teaser__smoke c-about-teaser__smoke--1" aria-hidden="true"></span>
+      <span class="c-about-teaser__smoke c-about-teaser__smoke--2" aria-hidden="true"></span>
+      <span class="c-about-teaser__square" aria-hidden="true"></span>
+    </div>
+    <div class="c-about-teaser__content">
+      <h2 class="c-about-teaser__title">About me</h2>
+      <p>
+        I’m Kaynan: designer, developer, photographer and the funniest person in the group chat. Born in 2007, based
+        in Belgium, and always working on something new.
+      </p>
+      <dl class="c-stats">
+        {stats.map((stat) => (
+          <div class="c-stats__item">
+            <dt class="c-stats__label">{stat.label}</dt>
+            <dd class="c-stats__value">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <Button href={url('/about/')}>More about me →</Button>
+    </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Sticky "01": de sectie blijft staan en de 01 vult mee met je scroll.
+  const pin = document.querySelector<HTMLElement>('.js-pin');
+  const outline = document.querySelector<HTMLElement>('.js-outline');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (pin && outline && !reduced) {
+    let ticking = false;
+    const update = () => {
+      const rect = pin.getBoundingClientRect();
+      const scrollable = pin.offsetHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(Math.max(-rect.top / scrollable, 0), 1) : 1;
+      outline.style.setProperty('--fill', String(progress));
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+</script>

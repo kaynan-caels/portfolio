@@ -10,6 +10,7 @@ html {
 
 body {
   min-height: 100vh;
+  overflow-x: clip; // rook mag niet buiten het scherm uitsteken
   background-color: $color-bg-primary;
   color: $color-text;
   font-family: $font-body;
