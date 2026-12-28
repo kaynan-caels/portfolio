@@ -9,11 +9,12 @@ const path = Astro.url.pathname;
 const isActive = (itemPath: string) => path.startsWith(url(itemPath));
 ---
 
-<header class="c-nav" id="top">
+<header class="c-nav js-nav" id="top">
   <a class="c-nav__logo" href={url('/')} aria-label="Kaynan Caels — home">
     <span class="c-nav__logo-desktop"><Logo variant="wordmark" /></span>
     <span class="c-nav__logo-mobile"><Logo variant="monogram" /></span>
   </a>
+  <span class="c-nav__progress js-nav-progress" aria-hidden="true"></span>
 
   <!-- Desktop -->
   <nav class="c-nav__list" aria-label="Main">
@@ -80,6 +81,43 @@ const isActive = (itemPath: string) => path.startsWith(url(itemPath));
     menu.addEventListener('transitionend', () => (menu.hidden = true), { once: true });
     openButton.focus();
   }
+
+  // Slimme nav:
+  // - na een stukje scrollen wordt hij compact (woordmerk → KC)
+  // - naar beneden scrollen: hij schuift weg; naar boven: hij komt terug
+  // - de petrol lijn onderaan toont hoe ver je op de pagina bent
+  const nav = document.querySelector<HTMLElement>('.js-nav');
+  const progress = document.querySelector<HTMLElement>('.js-nav-progress');
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  function updateNav() {
+    if (!nav) return;
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    nav.classList.toggle('c-nav--compact', y > 80);
+    const goingDown = y > lastY + 4;
+    const goingUp = y < lastY - 4;
+    if (goingDown && y > 400 && !document.body.classList.contains('is-menu-open')) nav.classList.add('c-nav--hidden');
+    if (goingUp || y < 400) nav.classList.remove('c-nav--hidden');
+    progress?.style.setProperty('--progress', String(max > 0 ? y / max : 0));
+    lastY = y;
+    ticking = false;
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        requestAnimationFrame(updateNav);
+        ticking = true;
+      }
+    },
+    { passive: true },
+  );
+  // ook terugkomen als je met Tab in de nav komt
+  nav?.addEventListener('focusin', () => nav.classList.remove('c-nav--hidden'));
+  updateNav();
 
   openButton?.addEventListener('click', openMenu);
   closeButton?.addEventListener('click', closeMenu);
