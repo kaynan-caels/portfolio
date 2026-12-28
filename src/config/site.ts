@@ -4,6 +4,8 @@ export const site = {
   name: 'Kaynan Caels',
   // TODO: vul je eigen LinkedIn-link in
   linkedin: 'https://www.linkedin.com/',
+  // je cv: zet het bestand in public/cv.pdf
+  cv: '/cv.pdf',
 };
 
 // De pagina's in je navigatie (volgorde = volgorde in de nav)

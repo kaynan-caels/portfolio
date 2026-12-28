@@ -1,0 +1,410 @@
+// ==========================================================
+// COMPONENTS — About-pagina
+// c-about-hero, c-reveal, c-about-story, c-about-what,
+// c-about-skills, c-tags, c-about-info
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+// ---------- HERO ----------
+.c-about-hero {
+  overflow: clip; // rook blijft binnen de sectie
+  border-bottom: 1px solid $color-text;
+}
+
+.c-about-hero__inner {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: 2rem $gutter 3rem;
+
+  // Desktop: alles staat zoals in Figma (frame 1440 × 980).
+  // cqw = 1% van de breedte van deze box, dus alles schaalt mee.
+  @include mq('lg') {
+    display: block;
+    max-width: $container-max;
+    margin-inline: auto;
+    padding: 0;
+    container-type: inline-size;
+    aspect-ratio: 1440 / 980;
+  }
+}
+
+.c-about-hero__smoke {
+  &--accent {
+    @include smoke($color-accent, 90px, 0.5);
+    top: 30%;
+    left: -20%;
+    width: 120%;
+    height: 40%;
+
+    @include mq('lg') {
+      top: 9.72cqw;
+      left: 13.89cqw;
+      width: 69.44cqw;
+      height: 41.67cqw;
+    }
+  }
+
+  &--secondary {
+    @include smoke($color-secondary, 80px, 0.85);
+    display: none;
+
+    @include mq('lg') {
+      display: block;
+      top: 34.72cqw;
+      left: 55.56cqw;
+      width: 34.72cqw;
+      height: 27.78cqw;
+    }
+  }
+}
+
+.c-about-hero__title {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(5rem, 22vw, 15.625rem); // 80 → 250
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+
+  em {
+    display: block; // mobiel: "me" op een nieuwe regel
+    color: $color-secondary;
+  }
+
+  @include mq('lg') {
+    position: absolute;
+    top: 5.56cqw;
+    left: 2.78cqw;
+    font-size: 17.36cqw;
+    line-height: 1;
+
+    em { display: inline; }
+  }
+}
+
+.c-about-hero__portrait {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  aspect-ratio: 342 / 440;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @include mq('lg') {
+    position: absolute;
+    top: 16.67cqw;
+    left: 34.72cqw;
+    width: 30.56cqw;
+    aspect-ratio: 440 / 600;
+  }
+}
+
+// Kleur-rook óp de foto (zoals in Figma: multiply / screen)
+.c-about-hero__tint {
+  &--accent {
+    @include smoke($color-accent, 40px, 0.85);
+    top: 45%;
+    left: -25%;
+    width: 90%;
+    height: 50%;
+    mix-blend-mode: multiply;
+  }
+
+  &--secondary {
+    @include smoke($color-secondary, 40px, 0.8);
+    top: -10%;
+    left: 45%;
+    width: 80%;
+    height: 45%;
+    mix-blend-mode: multiply;
+  }
+
+  &--light {
+    @include smoke($color-bg-primary, 40px, 0.35);
+    top: 70%;
+    left: 10%;
+    width: 90%;
+    height: 40%;
+    mix-blend-mode: screen;
+  }
+}
+
+.c-about-hero__square,
+.c-about-hero__note {
+  display: none;
+}
+
+@include mq('lg') {
+  .c-about-hero__square {
+    position: absolute;
+    z-index: 3;
+    top: 52.78cqw;
+    left: 62.5cqw;
+    display: block;
+    width: 8.33cqw;
+    height: 8.33cqw;
+    background: $color-accent;
+  }
+
+  .c-about-hero__note {
+    position: absolute;
+    z-index: 3;
+    top: 38.89cqw;
+    left: 14.07cqw;
+    display: block;
+    font-family: $font-accent;
+    font-size: 3.61cqw; // 52px
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: $color-secondary;
+    white-space: nowrap;
+    transform: rotate(6deg);
+  }
+}
+
+// ---------- c-reveal: tekst komt uit de rook ----------
+.c-reveal__text {
+  position: relative;
+  display: inline-block;
+  animation: reveal-text 1.4s $ease-out 0.2s both;
+}
+
+.c-reveal__smoke {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  filter: blur(45px);
+  pointer-events: none;
+  animation: reveal-smoke 1.8s $ease-out 0.2s both;
+
+  &--1 {
+    top: -30%;
+    left: 5%;
+    width: 60%;
+    height: 160%;
+    background: rgba($color-accent, 0.75);
+    --drift: -12%;
+  }
+
+  &--2 {
+    top: -20%;
+    left: 40%;
+    width: 55%;
+    height: 150%;
+    background: rgba($color-secondary, 0.7);
+    --drift: 12%;
+  }
+}
+
+@keyframes reveal-text {
+  from {
+    opacity: 0.1;
+    filter: blur(11px);
+  }
+}
+
+@keyframes reveal-smoke {
+  to {
+    opacity: 0;
+    transform: translateX(var(--drift)) scale(1.3);
+  }
+}
+
+// ---------- STORY ----------
+.c-about-story {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 3rem;
+
+  @include mq('lg') {
+    grid-template-columns: 777fr 471fr;
+    gap: 4rem;
+    padding-block: 6rem;
+  }
+}
+
+.c-about-story__quote {
+  font-family: $font-display;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(2.75rem, 5.84vw, 5.25rem); // 44 → 84
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: $color-secondary;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' $font-display-opsz;
+
+  @include mq('lg') {
+    line-height: 1.46;
+  }
+}
+
+.c-about-story__text {
+  display: grid;
+  gap: 1.75rem;
+
+  @include mq('lg') {
+    gap: 2.5rem;
+  }
+}
+
+// ---------- THREE THINGS I LOVE ----------
+.c-about-what {
+  padding-block: 3.5rem;
+  background: $color-secondary;
+  color: $color-bg-primary;
+
+  @include mq('lg') {
+    padding-block: 7.5rem;
+  }
+}
+
+.c-about-what__title {
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.02em;
+
+  em { color: $color-accent; }
+
+  @include mq('lg') {
+    margin-bottom: 3rem;
+  }
+}
+
+.c-about-what__row {
+  display: grid;
+  gap: 2rem;
+  padding: 0;
+  list-style: none;
+
+  @include mq('md') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.c-about-what__item {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid $color-bg-primary;
+}
+
+.c-about-what__number {
+  font-family: $font-display;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(3.5rem, 5.5vw, 5rem); // 56 → 80
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: $color-accent;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' $font-display-opsz;
+}
+
+.c-about-what__name {
+  font-size: clamp(2rem, 3.4vw, 3rem); // 32 → 48
+}
+
+// ---------- TOOLBOX + GOOD TO KNOW ----------
+.c-about-skills {
+  display: grid;
+  gap: 3.5rem;
+  padding-block: 4rem 0; // mobiel: het petrol vak raakt de footer
+
+  @include mq('lg') {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 3rem;
+    padding-block: 7.5rem;
+  }
+}
+
+.c-about-skills__list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.c-about-skills__title {
+  font-style: italic;
+  font-size: $fs-h4;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: $color-secondary;
+}
+
+.c-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+// Een tag die je niet kan aanklikken: geen hover
+.c-tag--static {
+  &::before,
+  &::after { display: none; }
+}
+
+.c-stats--spread {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid $color-text;
+
+  .c-stats__item { align-items: center; }
+}
+
+.c-about-info {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: 2.5rem $gutter;
+  margin-inline: calc(#{$gutter} * -1); // mobiel: tot aan de rand
+  background: $color-accent;
+
+  @include mq('lg') {
+    padding: 3rem;
+    margin-inline: 0;
+  }
+}
+
+.c-about-info__title {
+  font-family: $font-punch;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 3.4vw, 3rem); // 36 → 48
+  line-height: 1.05;
+  text-transform: uppercase;
+  font-variation-settings: normal;
+}
+
+.c-about-info__list {
+  width: 100%;
+}
+
+.c-about-info__row {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid $color-text;
+
+  @include mq('md') {
+    grid-template-columns: 10.625rem 1fr; // 170px | rest
+    gap: 1.5rem;
+  }
+}
+
+.c-about-info__label {
+  @include label;
+  padding-top: 0.2em;
+}
+
+.c-about-info__cv {
+  margin-top: 0.25rem;
+}

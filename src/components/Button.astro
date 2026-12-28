@@ -4,13 +4,15 @@ interface Props {
   href?: string;
   variant?: 'primary' | 'light';
   type?: 'button' | 'submit';
+  download?: boolean | string;
+  class?: string;
 }
-const { href, variant = 'primary', type = 'button' } = Astro.props;
-const classes = ['c-button', `c-button--${variant}`];
+const { href, variant = 'primary', type = 'button', download, class: extra } = Astro.props;
+const classes = ['c-button', `c-button--${variant}`, extra];
 ---
 
 {href ? (
-  <a class:list={classes} href={href}><span class="c-button__label"><slot /></span></a>
+  <a class:list={classes} href={href} download={download}><span class="c-button__label"><slot /></span></a>
 ) : (
   <button class:list={classes} type={type}><span class="c-button__label"><slot /></span></button>
 )}

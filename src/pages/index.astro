@@ -7,14 +7,15 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { url } from '../config/site';
 import portrait from '../assets/images/kaynan-portrait.webp';
 
-const featured = (await getCollection('projects'))
+const projects = await getCollection('projects');
+const featured = projects
   .filter((project) => project.data.featured)
   .sort((a, b) => a.data.featured! - b.data.featured!);
 
 const tickerWords = ['Design', 'Code', 'Photography', 'Illustration', 'Branding'];
 const stats = [
   { value: '∞', label: 'Styles' },
-  { value: '6', label: 'Projects' },
+  { value: String(projects.length), label: 'Projects' },
   { value: '0', label: 'Boring websites' },
 ];
 ---

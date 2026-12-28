@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { site, url } from '../config/site';
+import portrait from '../assets/images/kaynan-portrait.webp';
+
+const projects = await getCollection('projects');
+
+const loves = [
+  {
+    title: 'Design',
+    text: 'Moodboards, style tiles and full websites in Figma. Bold ideas, always with a clear structure.',
+  },
+  {
+    title: 'Code',
+    text: 'From HTML, SCSS and JavaScript to Astro, Vite and Craft CMS. Clean, responsive code that works on every screen.',
+  },
+  {
+    title: 'Photography',
+    text: 'I love catching real moments and making everyday things look special. Natural light, a sharp eye and a lot of Lightroom.',
+  },
+];
+
+const tools = [
+  'HTML', 'SCSS', 'BEM', 'ITCSS', 'JavaScript', 'Figma', 'Accessibility',
+  'Animation', 'Astro', 'Vite', 'Craft CMS', 'Photoshop', 'Illustrator', 'Lightroom',
+];
+
+const stats = [
+  { value: '∞', label: 'Styles' },
+  { value: String(projects.length), label: 'Projects' },
+  { value: '0', label: 'Boring websites' },
+];
+
+const info = [
+  { label: 'Studies', value: 'Web Design & Development, Howest' },
+  { label: 'Based in', value: 'Belgium' },
+  { label: 'Languages', value: 'Dutch, English' },
+  { label: 'Available', value: 'Internship — from February 2027' },
+];
+---
+
+<BaseLayout title="About" description="Who is Kaynan? A designer, developer and photographer from Belgium.">
+  <!-- HERO: "About me" komt uit de rook -->
+  <section class="c-about-hero">
+    <div class="c-about-hero__inner">
+      <span class="c-about-hero__smoke c-about-hero__smoke--accent" aria-hidden="true"></span>
+      <span class="c-about-hero__smoke c-about-hero__smoke--secondary" aria-hidden="true"></span>
+
+      <h1 class="c-about-hero__title c-reveal">
+        <span class="c-reveal__text">About <em>me</em></span>
+        <span class="c-reveal__smoke c-reveal__smoke--1" aria-hidden="true"></span>
+        <span class="c-reveal__smoke c-reveal__smoke--2" aria-hidden="true"></span>
+      </h1>
+
+      <div class="c-about-hero__portrait">
+        <Image
+          src={portrait}
+          alt="Portrait of Kaynan, with glasses and a grey sweater"
+          widths={[440, 880]}
+          sizes="(min-width: 64rem) 31vw, 100vw"
+          loading="eager"
+        />
+        <span class="c-about-hero__tint c-about-hero__tint--accent" aria-hidden="true"></span>
+        <span class="c-about-hero__tint c-about-hero__tint--secondary" aria-hidden="true"></span>
+        <span class="c-about-hero__tint c-about-hero__tint--light" aria-hidden="true"></span>
+      </div>
+
+      <span class="c-about-hero__square" aria-hidden="true"></span>
+      <p class="c-about-hero__note">that’s me!</p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="c-about-story o-container">
+    <p class="c-about-story__quote">“Precise by nature, iconic by design.”</p>
+    <div class="c-about-story__text">
+      <p>Creativity has always been my thing. Little me was already making stuff. Big me just does it with Figma and a camera.</p>
+      <p>
+        What I love most? Designing something from scratch and catching the perfect moment with my camera. When I’m not
+        behind a screen, you’ll find me with music in my ears, or with family and friends, probably being the loudest
+        one in the room.
+      </p>
+    </div>
+  </section>
+
+  <!-- THREE THINGS I LOVE -->
+  <section class="c-about-what">
+    <div class="o-container">
+      <h2 class="c-about-what__title">Three things I <em>love</em></h2>
+      <ol class="c-about-what__row">
+        {loves.map((love, i) => (
+          <li class="c-about-what__item">
+            <span class="c-about-what__number">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="c-about-what__name">{love.title}</h3>
+            <p>{love.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- TOOLBOX + GOOD TO KNOW -->
+  <section class="c-about-skills o-container">
+    <div class="c-about-skills__list">
+      <h2 class="c-about-skills__title">My toolbox</h2>
+      <ul class="c-tags">
+        {tools.map((tool) => <li class="c-tag c-tag--static">{tool}</li>)}
+      </ul>
+      <dl class="c-stats c-stats--spread">
+        {stats.map((stat) => (
+          <div class="c-stats__item">
+            <dt class="c-stats__label">{stat.label}</dt>
+            <dd class="c-stats__value">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="c-about-info">
+      <h2 class="c-about-info__title">Good to know</h2>
+      <dl class="c-about-info__list">
+        {info.map((row) => (
+          <div class="c-about-info__row">
+            <dt class="c-about-info__label">{row.label}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <Button href={url(site.cv)} variant="light" download class="c-about-info__cv">Download my CV →</Button>
+    </div>
+  </section>
+</BaseLayout>
