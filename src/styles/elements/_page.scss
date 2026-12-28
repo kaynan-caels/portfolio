@@ -4,6 +4,7 @@
 @use '../settings' as *;
 
 html {
+  overflow-x: hidden; // niets mag horizontaal buiten het scherm (rook, 01 …)
   scroll-behavior: smooth;
   scroll-padding-top: $nav-height-lg; // ankers niet onder de sticky nav
   -webkit-text-size-adjust: 100%;

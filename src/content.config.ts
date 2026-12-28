@@ -15,6 +15,7 @@ const projects = defineCollection({
       summary: z.string(),
       order: z.number(),             // volgorde op Work
       featured: z.number().optional(), // positie op Home (1, 2, 3)
+      tags: z.array(z.enum(['web-design', 'development', 'photography'])), // voor de filters op Work
       cover: image().optional(),
       coverAlt: z.string().optional(),
     }),

@@ -1,0 +1,161 @@
+// ==========================================================
+// COMPONENTS — Work-pagina: c-work-intro, c-filters, c-tag, c-project-grid
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-work-intro {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 3rem 1.5rem;
+
+  @include mq('lg') {
+    padding-block: 5rem 1.5rem;
+  }
+}
+
+.c-work-intro__smoke {
+  @include smoke($color-accent, 160px, 0.7);
+  top: -4rem;
+  right: -6rem;
+  width: 44rem;
+  height: 26rem;
+}
+
+.c-work-intro__title {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.25em;
+  font-size: clamp(3.5rem, 11.8vw, 10.625rem); // 56 → 170
+
+  em {
+    color: $color-secondary;
+  }
+}
+
+.c-work-intro__text {
+  position: relative;
+  max-width: 38.75rem;
+  font-size: $fs-intro;
+}
+
+// Filters
+.c-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 1rem 2.5rem;
+}
+
+.c-filters__count {
+  margin-left: 0.25rem;
+  font-size: $fs-small;
+}
+
+// c-tag: hover = petrol tint schuift binnen + dikkere inktlijn + petrol rand
+.c-tag {
+  @include label;
+  position: relative;
+  padding: 0.625rem 1rem;
+  overflow: hidden;
+  border: 1px solid $color-text;
+  background: transparent;
+  isolation: isolate;
+  transition: border-color $duration-fast $ease-out;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    background: $color-accent;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform $duration-fast $ease-out;
+  }
+
+  &::before { // tint
+    top: 0;
+    height: 100%;
+    opacity: 0.2;
+  }
+
+  &::after { // inktlijn
+    bottom: 0;
+    height: 4px;
+  }
+
+  @include hover {
+    border-color: $color-accent;
+
+    &::before,
+    &::after { transform: scaleX(1); }
+  }
+
+  &:focus-visible,
+  &:active {
+    border-color: $color-accent;
+
+    &::before,
+    &::after { transform: scaleX(1); }
+  }
+}
+
+.c-tag--active {
+  border-color: $color-accent;
+  background: $color-accent;
+
+  &::before,
+  &::after { display: none; }
+}
+
+// Raster
+.c-work-page {
+  padding-bottom: 4rem;
+
+  @include mq('lg') {
+    padding-bottom: 15rem; // ruimte voor de verschoven kolommen
+  }
+}
+
+.c-project-grid__list {
+  display: grid;
+  gap: 2.5rem;
+  padding: 0;
+  list-style: none;
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 4.5rem 2rem;
+
+    // kolommen op verschillende hoogtes, zoals in Figma
+    > :nth-child(3n + 2) { transform: translateY(7.5rem); }
+    > :nth-child(3n + 3) { transform: translateY(3rem); }
+  }
+
+  .c-work__number {
+    color: $color-secondary;
+  }
+}
+
+// Vue TransitionGroup: kaarten vervagen zacht in en uit bij filteren
+.c-project-grid__list-enter-active,
+.c-project-grid__list-leave-active {
+  transition: opacity 0.35s $ease-out;
+}
+
+.c-project-grid__list-enter-from,
+.c-project-grid__list-leave-to {
+  opacity: 0;
+}
+
+.c-project-grid__list-leave-active {
+  position: absolute; // de rest schuift meteen door
+  visibility: hidden;
+}

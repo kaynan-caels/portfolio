@@ -5,5 +5,6 @@ category: School
 year: 2026
 summary: 'Wikipedia 2.0: an interactive one-pager full of CSS animations.'
 order: 2
+tags: ['web-design', 'development']
 featured: 3
 ---

@@ -1,0 +1,25 @@
+// ==========================================================
+// COMPONENTS — c-rise (animatie 08: woorden stijgen uit een masker)
+// <span class="c-rise"><span class="c-rise__word">Selected</span></span>
+// ==========================================================
+@use '../settings' as *;
+
+.c-rise {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em; // ruimte voor de onderkant van letters
+}
+
+.c-rise__word {
+  display: inline-block;
+  animation: rise-up 0.45s $ease-out both;
+  animation-delay: 0.25s;
+}
+
+.c-rise:nth-child(2) .c-rise__word { animation-delay: 0.33s; }
+.c-rise:nth-child(3) .c-rise__word { animation-delay: 0.41s; }
+
+@keyframes rise-up {
+  from { transform: translateY(105%); }
+}

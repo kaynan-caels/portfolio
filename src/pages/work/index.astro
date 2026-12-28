@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectGrid from '../../components/ProjectGrid.vue';
+import { url } from '../../config/site';
+
+const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+// Voorbereiden voor Vue: alleen gewone data (geen Astro-objecten)
+const projects = await Promise.all(
+  entries.map(async (entry) => {
+    const { title, number, category, year, summary, tags, cover, coverAlt } = entry.data;
+    let image = null;
+    if (cover) {
+      const small = await getImage({ src: cover, width: 416, format: 'webp' });
+      const large = await getImage({ src: cover, width: 832, format: 'webp' });
+      image = {
+        src: small.src,
+        srcset: `${small.src} 416w, ${large.src} 832w`,
+        width: 416,
+        height: Math.round((416 / cover.width) * cover.height),
+        alt: coverAlt ?? '',
+      };
+    }
+    return { id: entry.id, title, number, category, year, summary, tags, image, href: url(`/work/${entry.id}/`) };
+  }),
+);
+---
+
+<BaseLayout title="Work" description="Websites, designs and photos by Kaynan Caels.">
+  <section class="c-work-intro o-container">
+    <span class="c-work-intro__smoke" aria-hidden="true"></span>
+    <h1 class="c-work-intro__title">
+      <span class="c-rise"><span class="c-rise__word">Selected</span></span>
+      <span class="c-rise"><em class="c-rise__word">work</em></span>
+    </h1>
+    <p class="c-work-intro__text">Websites, designs and photos. Zero of them boring.</p>
+  </section>
+
+  <div class="o-container c-work-page">
+    <ProjectGrid client:visible projects={projects} />
+  </div>
+</BaseLayout>
