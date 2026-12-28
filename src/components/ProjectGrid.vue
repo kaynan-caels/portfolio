@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Vue-island: filters + projectenraster op de Work-pagina.
 // Astro geeft de projecten mee als props; Vue regelt alleen het filteren.
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 type Tag = 'web-design' | 'development' | 'photography';
 
@@ -28,13 +28,29 @@ const filters: { value: Tag | 'all'; label: string }[] = [
 
 const active = ref<Tag | 'all'>('all');
 
-const visible = computed(() =>
+const filtered = computed(() =>
   active.value === 'all' ? props.projects : props.projects.filter((p) => p.tags.includes(active.value as Tag)),
 );
+
+// Paginatie: maximaal 6 projecten per pagina
+const PER_PAGE = 6;
+const page = ref(1);
+const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / PER_PAGE)));
+const visible = computed(() => filtered.value.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE));
+
+// Nieuwe filter? Dan terug naar pagina 1.
+watch(active, () => (page.value = 1));
+
+const root = ref<HTMLElement | null>(null);
+function goTo(target: number) {
+  if (target < 1 || target > pageCount.value || target === page.value) return;
+  page.value = target;
+  root.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }); // terug naar boven het raster
+}
 </script>
 
 <template>
-  <div class="c-project-grid">
+  <div ref="root" class="c-project-grid">
     <div class="c-filters" role="group" aria-label="Filter projects">
       <button
         v-for="filter in filters"
@@ -47,7 +63,7 @@ const visible = computed(() =>
       >
         {{ filter.label }}
       </button>
-      <p class="c-filters__count" aria-live="polite">{{ visible.length }} projects</p>
+      <p class="c-filters__count" aria-live="polite">{{ filtered.length }} projects</p>
     </div>
 
     <TransitionGroup tag="ol" name="c-project-grid__list" class="c-project-grid__list">
@@ -83,5 +99,42 @@ const visible = computed(() =>
         </a>
       </li>
     </TransitionGroup>
+
+    <nav class="c-pagination" aria-label="Pagination">
+      <button
+        type="button"
+        class="c-pagination__step"
+        :class="{ 'is-hidden': page === 1 }"
+        :tabindex="page === 1 ? -1 : 0"
+        :aria-hidden="page === 1"
+        @click="goTo(page - 1)"
+      >
+        ← Prev
+      </button>
+      <ol class="c-pagination__pages">
+        <li v-for="n in pageCount" :key="n">
+          <button
+            type="button"
+            class="c-pagination__page"
+            :class="{ 'c-pagination__page--active': n === page }"
+            :aria-current="n === page ? 'page' : undefined"
+            :aria-label="`Page ${n}`"
+            @click="goTo(n)"
+          >
+            {{ n }}
+          </button>
+        </li>
+      </ol>
+      <button
+        type="button"
+        class="c-pagination__step"
+        :class="{ 'is-hidden': page === pageCount }"
+        :tabindex="page === pageCount ? -1 : 0"
+        :aria-hidden="page === pageCount"
+        @click="goTo(page + 1)"
+      >
+        Next →
+      </button>
+    </nav>
   </div>
 </template>
