@@ -45,18 +45,18 @@ const info = [
 
 <BaseLayout title="About" description="Who is Kaynan? A designer, developer and photographer from Belgium.">
   <!-- HERO: "About me" komt uit de rook -->
-  <section class="c-about-hero js-about-hero">
+  <section class="c-about-hero">
     <div class="c-about-hero__inner">
-      <span class="c-about-hero__smoke c-about-hero__smoke--accent" aria-hidden="true"></span>
-      <span class="c-about-hero__smoke c-about-hero__smoke--secondary" aria-hidden="true"></span>
+      <span class="c-about-hero__smoke c-about-hero__smoke--accent" data-parallax="0.15" aria-hidden="true"></span>
+      <span class="c-about-hero__smoke c-about-hero__smoke--secondary" data-parallax="-0.1" aria-hidden="true"></span>
 
-      <h1 class="c-about-hero__title c-reveal">
+      <h1 class="c-about-hero__title c-reveal" data-parallax="0.25">
         <span class="c-reveal__text">About <em>me</em></span>
         <span class="c-reveal__smoke c-reveal__smoke--1" aria-hidden="true"></span>
         <span class="c-reveal__smoke c-reveal__smoke--2" aria-hidden="true"></span>
       </h1>
 
-      <div class="c-about-hero__portrait">
+      <div class="c-about-hero__portrait" data-parallax="0.08">
         <Image
           src={portrait}
           alt="Portrait of Kaynan, with glasses and a grey sweater"
@@ -69,7 +69,7 @@ const info = [
         <span class="c-about-hero__tint c-about-hero__tint--light" aria-hidden="true"></span>
       </div>
 
-      <span class="c-about-hero__square js-parallax" data-speed="-0.12" aria-hidden="true"></span>
+      <span class="c-about-hero__square" data-parallax="-0.12" aria-hidden="true"></span>
       <p class="c-about-hero__note">that’s me!</p>
       <svg class="c-about-hero__arrow" viewBox="0 0 120 60" aria-hidden="true">
         <path pathLength="1" d="M4 14c26 30 62 36 96 22" />
@@ -168,21 +168,4 @@ const info = [
     observer.observe(list);
   });
 
-  // Parallax in de hero (alleen desktop): foto en vierkant bewegen anders mee
-  const hero = document.querySelector<HTMLElement>('.js-about-hero');
-  const desktop = window.matchMedia('(min-width: 64rem)');
-  if (hero && !reduce) {
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const y = desktop.matches ? Math.min(window.scrollY, hero.offsetHeight) : 0;
-      hero.style.setProperty('--scroll', `${y}px`);
-    };
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }, { passive: true });
-  }
 </script>

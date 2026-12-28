@@ -420,21 +420,8 @@
 // ==========================================================
 $about-ease: $ease-out;
 
-// ---------- hero: parallax + rook die blijft bewegen ----------
-@include mq('lg') {
-  .c-about-hero__title {
-    transform: translateY(calc(var(--scroll, 0px) * 0.25));
-  }
-
-  .c-about-hero__portrait {
-    transform: translateY(calc(var(--scroll, 0px) * 0.08));
-  }
-
-  .c-about-hero__square {
-    transform: translateY(calc(var(--scroll, 0px) * -0.12));
-  }
-}
-
+// ---------- hero: rook op de foto blijft traag bewegen ----------
+// (de parallax zit in scripts/parallax.ts)
 .c-about-hero__tint {
   animation: tint-drift 9s $ease-in-out infinite alternate;
 

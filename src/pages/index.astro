@@ -23,20 +23,20 @@ const stats = [
 <BaseLayout>
   <!-- HERO -->
   <section class="c-hero">
-    <span class="c-hero__smoke c-hero__smoke--accent" aria-hidden="true"></span>
-    <span class="c-hero__smoke c-hero__smoke--secondary" aria-hidden="true"></span>
+    <span class="c-hero__smoke c-hero__smoke--accent" data-parallax="0.15" aria-hidden="true"></span>
+    <span class="c-hero__smoke c-hero__smoke--secondary" data-parallax="-0.1" aria-hidden="true"></span>
 
-    <h1 class="c-hero__name" translate="no">
+    <h1 class="c-hero__name" data-parallax="0.25" translate="no">
       <span class="c-hero__kay">Kay</span><span class="c-hero__nan">nan</span>
     </h1>
 
-    <div class="c-hero__portrait">
+    <div class="c-hero__portrait" data-parallax="0.08">
       <Image src={portrait} alt="Portrait of Kaynan" widths={[400, 800]} sizes="(min-width: 64rem) 400px, 100vw" loading="eager" />
       <span class="c-hero__portrait-smoke c-hero__portrait-smoke--1" aria-hidden="true"></span>
       <span class="c-hero__portrait-smoke c-hero__portrait-smoke--2" aria-hidden="true"></span>
     </div>
-    <span class="c-hero__square" aria-hidden="true"></span>
-    <p class="c-hero__accent" aria-hidden="true" translate="no">be iconic</p>
+    <span class="c-hero__square" data-parallax="-0.12" aria-hidden="true"></span>
+    <p class="c-hero__accent" data-parallax="-0.2" aria-hidden="true" translate="no">be iconic</p>
 
     <div class="c-hero__content">
       <p class="c-hero__intro">
