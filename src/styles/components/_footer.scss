@@ -1,0 +1,109 @@
+// ==========================================================
+// COMPONENTS — c-footer
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-footer {
+  position: relative;
+  overflow: hidden;
+  background: $color-text;
+  color: $color-bg-primary;
+}
+
+// rook in de achtergrond
+.c-footer__smoke {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+
+  &--accent {
+    top: -10rem;
+    right: -6rem;
+    width: 51rem;
+    height: 35rem;
+    background: $color-accent;
+    opacity: 0.55;
+    filter: blur(180px);
+  }
+
+  &--secondary {
+    right: 4rem;
+    bottom: -8rem;
+    width: 32rem;
+    height: 26rem;
+    background: $color-secondary;
+    opacity: 0.8;
+    filter: blur(160px);
+  }
+}
+
+.c-footer__inner {
+  position: relative; // boven de rook
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 4rem 2.5rem;
+
+  @include mq('lg') {
+    gap: 2rem;
+    padding-block: 7.5rem 3.75rem;
+  }
+}
+
+.c-footer__title {
+  font-family: $font-display;
+  font-weight: 900;
+  font-size: clamp(3rem, 10.4vw, 9.375rem); // 48 → 150
+  line-height: 1;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' $font-display-opsz;
+
+  em {
+    color: $color-accent;
+  }
+}
+
+.c-footer__intro {
+  max-width: 38.75rem;
+  font-size: $fs-intro;
+}
+
+.c-footer__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.5rem;
+}
+
+.c-footer__accent {
+  font-family: $font-accent;
+  font-size: clamp(1.875rem, 4.5vw, 4rem); // 30 → 64
+  color: $color-accent;
+  transform: rotate(-4deg);
+}
+
+// onderste rij: links | midden | rechts (grid 1fr auto 1fr)
+.c-footer__bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba($color-bg-primary, 0.25);
+
+  @include mq('lg') {
+    padding-top: 3rem;
+  }
+}
+
+.c-footer__copy {
+  font-size: $fs-small;
+}
+
+.c-footer__social {
+  @include label;
+  @include ink-line;
+  justify-self: end;
+}

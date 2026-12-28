@@ -11,5 +11,13 @@
 @use 'generic/reset';
 @use 'elements/page';
 @use 'objects/container';
+@use 'components/skip-link';
+@use 'components/logo';
+@use 'components/nav';
+@use 'components/menu';
+@use 'components/lang';
+@use 'components/button';
+@use 'components/top';
+@use 'components/footer';
 @use 'components/intro';
 @use 'utilities/visually-hidden';

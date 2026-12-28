@@ -1,0 +1,72 @@
+// ==========================================================
+// COMPONENTS — c-nav (mobile first)
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: $color-bg-primary;
+  border-bottom: 1px solid $color-text;
+
+  @include mq('lg') {
+    min-height: 6.3rem; // 101px
+    padding: 0 4rem 0 1.5rem;
+  }
+}
+
+.c-nav__logo {
+  text-decoration: none;
+}
+
+.c-nav__logo-desktop {
+  display: none;
+
+  @include mq('lg') { display: block; }
+}
+
+.c-nav__logo-mobile {
+  display: block;
+
+  @include mq('lg') { display: none; }
+}
+
+// Desktop-links
+.c-nav__list {
+  display: none;
+
+  @include mq('lg') {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+}
+
+.c-nav__link {
+  @include label;
+  @include ink-line;
+}
+
+// Mobiele menu-knop
+.c-nav__toggle {
+  @include label;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+
+  @include mq('lg') { display: none; }
+}
+
+.c-nav__burger {
+  width: 1.25rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}

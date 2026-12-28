@@ -1,0 +1,19 @@
+---
+// c-logo: het woordmerk "Kaynan" (desktop) of het monogram "KC" (mobiel).
+interface Props {
+  variant?: 'wordmark' | 'monogram';
+}
+const { variant = 'wordmark' } = Astro.props;
+---
+
+{variant === 'wordmark' ? (
+  <span class="c-logo">
+    <span class="c-logo__name">Kay<em class="c-logo__accent">nan</em></span>
+    <span class="c-logo__rule" aria-hidden="true"></span>
+    <span class="c-logo__tagline" aria-hidden="true">Code <b>+</b> Design <b>+</b> Photo</span>
+  </span>
+) : (
+  <span class="c-logo c-logo--monogram">
+    <span class="c-logo__name">K<em class="c-logo__accent">C</em></span>
+  </span>
+)}

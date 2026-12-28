@@ -1,0 +1,89 @@
+---
+// c-nav: navigatie bovenaan elke pagina.
+// Desktop: woordmerk + links + taal. Mobiel: monogram + "Menu"-knop + menu.
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { navItems, url, site } from '../config/site';
+
+const path = Astro.url.pathname;
+const isActive = (itemPath: string) => path.startsWith(url(itemPath));
+---
+
+<header class="c-nav" id="top">
+  <a class="c-nav__logo" href={url('/')} aria-label="Kaynan Caels — home">
+    <span class="c-nav__logo-desktop"><Logo variant="wordmark" /></span>
+    <span class="c-nav__logo-mobile"><Logo variant="monogram" /></span>
+  </a>
+
+  <!-- Desktop -->
+  <nav class="c-nav__list" aria-label="Main">
+    {navItems.map((item) => (
+      <a class="c-nav__link" href={url(item.path)} aria-current={isActive(item.path) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+    <LangSwitch />
+  </nav>
+
+  <!-- Mobiel -->
+  <button class="c-nav__toggle js-menu-open" type="button" aria-expanded="false" aria-controls="menu">
+    Menu
+    <svg class="c-nav__burger" viewBox="0 0 20 14" aria-hidden="true">
+      <path d="M0 1h20M0 7h20M0 13h20" />
+    </svg>
+  </button>
+</header>
+
+<div class="c-menu js-menu" id="menu" hidden>
+  <span class="c-menu__smoke" aria-hidden="true"></span>
+  <div class="c-menu__top">
+    <a class="c-menu__logo" href={url('/')}>Kaynan</a>
+    <button class="c-menu__close js-menu-close" type="button">
+      Close
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" /></svg>
+    </button>
+  </div>
+  <nav class="c-menu__list" aria-label="Mobile">
+    <a class="c-menu__link" href={url('/')} aria-current={path === url('/') || path === url('') ? 'page' : undefined}>Home</a>
+    {navItems.map((item) => (
+      <a class="c-menu__link" href={url(item.path)} aria-current={isActive(item.path) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+  <div class="c-menu__bottom">
+    <LangSwitch modifier="c-lang--light" />
+    <a class="c-menu__social" href={site.linkedin} target="_blank" rel="noopener">LinkedIn →</a>
+  </div>
+</div>
+
+<script>
+  // Hamburgermenu: openen, sluiten, Escape, en de focus netjes verplaatsen.
+  const openButton = document.querySelector<HTMLButtonElement>('.js-menu-open');
+  const closeButton = document.querySelector<HTMLButtonElement>('.js-menu-close');
+  const menu = document.querySelector<HTMLElement>('.js-menu');
+
+  function openMenu() {
+    if (!menu || !openButton) return;
+    menu.hidden = false;
+    requestAnimationFrame(() => menu.classList.add('c-menu--open')); // start de animatie
+    openButton.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('is-menu-open'); // pagina niet laten scrollen
+    closeButton?.focus();
+  }
+
+  function closeMenu() {
+    if (!menu || !openButton) return;
+    menu.classList.remove('c-menu--open');
+    openButton.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('is-menu-open');
+    menu.addEventListener('transitionend', () => (menu.hidden = true), { once: true });
+    openButton.focus();
+  }
+
+  openButton?.addEventListener('click', openMenu);
+  closeButton?.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu && !menu.hidden) closeMenu();
+  });
+</script>

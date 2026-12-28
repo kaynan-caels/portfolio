@@ -10,3 +10,8 @@
   clip-path: inset(50%) !important;
   white-space: nowrap !important;
 }
+
+// Pagina niet laten scrollen als het mobiele menu open is
+.is-menu-open {
+  overflow: hidden !important;
+}

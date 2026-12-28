@@ -1,0 +1,31 @@
+---
+// c-footer: onderaan elke pagina.
+import Button from './Button.astro';
+import { site, url } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="c-footer">
+  <span class="c-footer__smoke c-footer__smoke--accent" aria-hidden="true"></span>
+  <span class="c-footer__smoke c-footer__smoke--secondary" aria-hidden="true"></span>
+
+  <div class="c-footer__inner o-container">
+    <p class="c-footer__title">Let’s make something <em>iconic</em>.</p>
+    <p class="c-footer__intro">Looking for someone with an eye for detail? Let’s talk.</p>
+
+    <div class="c-footer__cta">
+      <Button href={url('/contact/')}>Send a message →</Button>
+      <span class="c-footer__accent" aria-hidden="true">be iconic</span>
+    </div>
+
+    <div class="c-footer__bottom">
+      <p class="c-footer__copy">© {year} {site.name}</p>
+      <a class="c-top" href="#top" aria-label="Back to top">
+        <svg class="c-top__arrow c-top__arrow--1" viewBox="0 0 16 20" aria-hidden="true"><path d="M1 8l7-7 7 7M8 1v19" /></svg>
+        <svg class="c-top__arrow c-top__arrow--2" viewBox="0 0 16 20" aria-hidden="true"><path d="M1 8l7-7 7 7M8 1v19" /></svg>
+      </a>
+      <a class="c-footer__social" href={site.linkedin} target="_blank" rel="noopener">LinkedIn →</a>
+    </div>
+  </div>
+</footer>

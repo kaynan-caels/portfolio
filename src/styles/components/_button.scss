@@ -1,0 +1,68 @@
+// ==========================================================
+// COMPONENTS — c-button (rook-hover)
+// ==========================================================
+@use '../settings' as *;
+@use '../tools' as *;
+
+.c-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 1.375rem 2.25rem; // 22 / 36
+  overflow: hidden;
+  border: 0;
+  isolation: isolate;
+  text-decoration: none;
+  color: $color-text;
+
+  // de "rook": een wazige cirkel die vanuit het midden groeit
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    filter: blur(8px);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform $duration-base $ease-out;
+  }
+
+  @include hover {
+    &::before { transform: translate(-50%, -50%) scale(14); }
+  }
+
+  &:focus-visible::before,
+  &:active::before {
+    transform: translate(-50%, -50%) scale(14); // ook bij focus en tikken (mobiel)
+  }
+}
+
+.c-button__label {
+  @include label;
+  font-size: 0.9375rem;
+  transition: color $duration-base $ease-out;
+}
+
+.c-button--primary {
+  background: $color-accent;
+
+  &::before { background: $color-accent-hover; }
+
+  @include hover {
+    .c-button__label { color: $color-bg-primary; }
+  }
+
+  &:focus-visible .c-button__label,
+  &:active .c-button__label {
+    color: $color-bg-primary;
+  }
+}
+
+.c-button--light {
+  background: $color-bg-primary;
+
+  &::before { background: rgba($color-text, 0.18); }
+}
