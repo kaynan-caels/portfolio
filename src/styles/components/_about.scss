@@ -296,6 +296,7 @@
 }
 
 .c-about-what__number {
+  justify-self: start;
   font-family: $font-display;
   font-weight: 900;
   font-style: italic;
@@ -346,10 +347,13 @@
   list-style: none;
 }
 
-// Een tag die je niet kan aanklikken: geen hover
+// Een tag die je niet kan aanklikken: geen hover, geen active
 .c-tag--static {
   &::before,
   &::after { display: none; }
+
+  &:hover,
+  &:active { border-color: $color-text; }
 }
 
 .c-stats--spread {
@@ -407,4 +411,223 @@
 
 .c-about-info__cv {
   margin-top: 0.25rem;
+}
+
+// ==========================================================
+// BEWEGING op de About-pagina
+// Alles onder .has-js: zonder JavaScript staat alles gewoon stil
+// en zichtbaar. [data-in-view] krijgt .is-in-view (scripts/in-view.ts).
+// ==========================================================
+$about-ease: $ease-out;
+
+// ---------- hero: parallax + rook die blijft bewegen ----------
+@include mq('lg') {
+  .c-about-hero__title {
+    transform: translateY(calc(var(--scroll, 0px) * 0.25));
+  }
+
+  .c-about-hero__portrait {
+    transform: translateY(calc(var(--scroll, 0px) * 0.08));
+  }
+
+  .c-about-hero__square {
+    transform: translateY(calc(var(--scroll, 0px) * -0.12));
+  }
+}
+
+.c-about-hero__tint {
+  animation: tint-drift 9s $ease-in-out infinite alternate;
+
+  &--secondary { animation-duration: 11s; animation-direction: alternate-reverse; }
+  &--light { animation-duration: 7s; }
+}
+
+@keyframes tint-drift {
+  to { translate: 12% -8%; scale: 1.15; }
+}
+
+// "that's me!" + een getekende pijl naar de foto
+.c-about-hero__arrow {
+  display: none;
+}
+
+@include mq('lg') {
+  .c-about-hero__note {
+    animation: note-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s both;
+  }
+
+  .c-about-hero__arrow {
+    position: absolute;
+    z-index: 3;
+    top: 42.5cqw;
+    left: 23.5cqw;
+    display: block;
+    width: 10.5cqw;
+    overflow: visible;
+    fill: none;
+    stroke: $color-secondary;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    path {
+      stroke-dasharray: 1;
+      animation: arrow-draw 0.6s $about-ease 1.7s both;
+    }
+
+    path + path { animation-delay: 2.2s; animation-duration: 0.25s; }
+  }
+}
+
+@keyframes note-pop {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(0.6);
+  }
+}
+
+@keyframes arrow-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+// ---------- story: het citaat stijgt regel per regel ----------
+.c-about-story__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+
+  > span { display: inline-block; }
+}
+
+.has-js {
+  .c-about-story__line > span {
+    transform: translateY(110%);
+    transition: transform 0.7s $about-ease;
+  }
+
+  .c-about-story__line + .c-about-story__line > span { transition-delay: 0.12s; }
+
+  .c-about-story__quote.is-in-view .c-about-story__line > span {
+    transform: none;
+  }
+
+  .c-about-story__text,
+  .c-about-what__title {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 0.7s $about-ease 0.25s, transform 0.7s $about-ease 0.25s;
+
+    &.is-in-view {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .c-about-what__title { transition-delay: 0s; }
+}
+
+// ---------- three things: de lijn tekent, dan komt de inhoud ----------
+.has-js .c-about-what__item {
+  border-top-color: transparent;
+  background: linear-gradient($color-bg-primary, $color-bg-primary) top left / 0 1px no-repeat;
+  transition: background-size 0.8s $about-ease calc(var(--i) * 0.15s);
+
+  > * {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.6s $about-ease,
+      transform 0.6s $about-ease;
+  }
+
+  > :nth-child(1) { transition-delay: calc(var(--i) * 0.15s + 0.3s); }
+  > :nth-child(2) { transition-delay: calc(var(--i) * 0.15s + 0.4s); }
+  > :nth-child(3) { transition-delay: calc(var(--i) * 0.15s + 0.5s); }
+
+  &.is-in-view {
+    background-size: 100% 1px;
+
+    > * {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+// ---------- toolbox: tags vallen één voor één op hun plek ----------
+.has-js .c-tags {
+  .c-tag {
+    opacity: 0;
+    transform: translateY(0.75rem) rotate(-4deg);
+    transition:
+      opacity 0.4s $about-ease calc(var(--i) * 0.04s),
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 0.04s);
+  }
+
+  &.is-in-view .c-tag {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ∞ draait binnen (de andere getallen tellen via JavaScript)
+.has-js .c-stats--spread {
+  .c-stats__item:first-child .c-stats__value {
+    display: inline-block;
+    opacity: 0;
+    transform: rotate(-180deg) scale(0.4);
+    transition:
+      opacity 0.5s $about-ease,
+      transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &.is-in-view .c-stats__item:first-child .c-stats__value {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ---------- good to know: het vak veegt open, dan de rijen ----------
+.has-js .c-about-info {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s $ease-in-out;
+
+  .c-about-info__title,
+  .c-about-info__cv {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition:
+      opacity 0.5s $about-ease 0.5s,
+      transform 0.5s $about-ease 0.5s;
+  }
+
+  .c-about-info__cv { transition-delay: 1.2s; }
+
+  .c-about-info__row {
+    border-top-color: transparent;
+    background: linear-gradient($color-text, $color-text) top left / 0 1px no-repeat;
+    transition: background-size 0.6s $about-ease calc(0.6s + var(--i) * 0.12s);
+
+    > * {
+      opacity: 0;
+      transition: opacity 0.5s $about-ease calc(0.75s + var(--i) * 0.12s);
+    }
+  }
+
+  &.is-in-view {
+    clip-path: inset(0);
+
+    .c-about-info__title,
+    .c-about-info__cv {
+      opacity: 1;
+      transform: none;
+    }
+
+    .c-about-info__row {
+      background-size: 100% 1px;
+
+      > * { opacity: 1; }
+    }
+  }
 }
